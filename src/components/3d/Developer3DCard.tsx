@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Terminal, ShieldCheck, Cpu, Code, Database, Sparkles, Server } from 'lucide-react';
 import { personalInfo } from '../../data/portfolioData';
+import developerAvatarUrl from '../../assets/1000191784.jpg';
 
 export const Developer3DCard: React.FC = () => {
   const [rotateX, setRotateX] = useState(0);
@@ -65,7 +66,7 @@ export const Developer3DCard: React.FC = () => {
             <div className="relative w-36 h-36 rounded-full overflow-hidden border-2 border-cyan-400/80 shadow-inner bg-slate-950 flex items-center justify-center">
               {/* Generated Stylized Hologram Developer Avatar */}
               <img
-                src="/dist/assets/1000191784.jpg"
+                src={developerAvatarUrl}
                 alt="Developer Avatar"
                 className="w-full h-full object-cover rounded-full"
               />

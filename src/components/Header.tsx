@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { ViewTab } from '../types';
 import { personalInfo } from '../data/portfolioData';
+import logoUrl from '../assets/logo.jpg';
 
 interface HeaderProps {
   currentView: ViewTab;
@@ -81,7 +82,7 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-600 p-0.5 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform duration-300 shrink-0">
               <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center font-mono font-bold text-cyan-400 text-base sm:text-lg">
-                <img src="/dist/assets/logo.jpg" alt="Logo" />
+                <img src={logoUrl} alt="Logo" />
               </div>
             </div>
             <div className="min-w-0">

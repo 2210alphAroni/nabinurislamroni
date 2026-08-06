@@ -1,0 +1,22 @@
+{
+  "short_name": "Nabinur Roni",
+  "name": "MD. Nabinur Islam Roni - Portfolio & Resume",
+  "icons": [
+    {
+      "src": "pwa-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "pwa-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#090d16",
+  "theme_color": "#0ea5e9",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "description": "Next-Generation 3D Interactive Portfolio & CV for MD. Nabinur Islam Roni, Full-Stack Developer & Computer Operator"
+}

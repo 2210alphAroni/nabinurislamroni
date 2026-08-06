@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Award, Mail, Phone, CheckCircle2, UserCheck, Sparkles, Trophy } from 'lucide-react';
+import { Award, Mail, CheckCircle2, UserCheck, Trophy } from 'lucide-react';
 import { certificationsAndAchievements, referenceInfo } from '../data/portfolioData';
 
 export const CertificationsAndAchievements: React.FC = () => {

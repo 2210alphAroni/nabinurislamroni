@@ -11,7 +11,6 @@ import {
   VolumeX,
   Activity,
   Smartphone,
-  Sparkles,
   User,
   Briefcase,
   FileText,
@@ -36,7 +35,6 @@ interface HeaderProps {
   onToggleSound: () => void;
   bufferEnabled: boolean;
   onToggleBuffer: () => void;
-  pwaInstallable: boolean;
   onInstallPWA: () => void;
 }
 
@@ -52,7 +50,6 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleSound,
   bufferEnabled,
   onToggleBuffer,
-  pwaInstallable,
   onInstallPWA
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -384,4 +381,3 @@ export const Header: React.FC<HeaderProps> = ({
     </header>
   );
 };
-

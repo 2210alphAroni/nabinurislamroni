@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Smartphone, Download, X, Monitor, Apple, Chrome, Share2, PlusSquare, Sparkles } from 'lucide-react';
+import { Smartphone, Download, X, Monitor, Apple, Chrome, Share2, PlusSquare } from 'lucide-react';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -195,4 +195,3 @@ export const PWAInstallPrompt: React.FC = () => {
     </>
   );
 };
-

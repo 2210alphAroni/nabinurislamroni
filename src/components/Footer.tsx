@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronUp, Github, Linkedin, Mail, Heart, Sparkles, Cpu } from 'lucide-react';
+import { ChevronUp } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import { ViewTab } from '../types';
 

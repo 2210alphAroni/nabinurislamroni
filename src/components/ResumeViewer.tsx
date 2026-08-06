@@ -5,30 +5,16 @@ import {
   Download,
   Printer,
   Copy,
-  Check,
-  Mail,
-  Phone,
-  MapPin,
-  Globe,
-  Github,
-  Linkedin,
-  Briefcase,
-  GraduationCap,
-  Award,
-  Code2,
-  ExternalLink,
-  BookOpen
+  Check
 } from 'lucide-react';
 import {
   personalInfo,
   coreComputerSkills,
-  skillCategories,
   experiences,
   educationList,
   projectsData,
   certificationsAndAchievements,
-  referenceInfo,
-  languages
+  referenceInfo
 } from '../data/portfolioData';
 
 interface ResumeViewerProps {

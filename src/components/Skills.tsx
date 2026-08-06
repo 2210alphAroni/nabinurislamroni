@@ -6,7 +6,6 @@ import {
   Database,
   Cpu,
   Sparkles,
-  CheckCircle2,
   Zap,
   Star
 } from 'lucide-react';

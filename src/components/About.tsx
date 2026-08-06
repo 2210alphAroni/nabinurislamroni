@@ -11,8 +11,7 @@ import {
   Code2,
   CheckCircle2,
   Languages,
-  Sparkles,
-  ShieldAlert
+  Sparkles
 } from 'lucide-react';
 import { personalInfo, coreComputerSkills, languages } from '../data/portfolioData';
 

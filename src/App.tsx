@@ -25,7 +25,6 @@ export default function App() {
 
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
-  const [pwaInstallable, setPwaInstallable] = useState(false);
 
   // Toggle Dark / Light mode class on <html>
   useEffect(() => {
@@ -112,7 +111,6 @@ export default function App() {
         onToggleSound={() => setSoundEnabled(!soundEnabled)}
         bufferEnabled={bufferEnabled}
         onToggleBuffer={() => setBufferEnabled(!bufferEnabled)}
-        pwaInstallable={pwaInstallable}
         onInstallPWA={handleInstallPWA}
       />
 

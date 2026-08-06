@@ -8,13 +8,7 @@ import {
   Linkedin,
   Mail,
   Phone,
-  MapPin,
-  Sparkles,
-  Code2,
-  Database,
-  Cpu,
-  ShieldCheck,
-  Globe
+  MapPin
 } from 'lucide-react';
 import { Developer3DCard } from './3d/Developer3DCard';
 import { personalInfo } from '../data/portfolioData';

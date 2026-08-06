@@ -4,10 +4,8 @@ import {
   Briefcase,
   GraduationCap,
   Calendar,
-  MapPin,
   CheckCircle2,
   Building,
-  Award,
   Sparkles
 } from 'lucide-react';
 import { experiences, educationList } from '../data/portfolioData';

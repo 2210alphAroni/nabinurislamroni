@@ -10,7 +10,6 @@ import {
   Check,
   Github,
   Linkedin,
-  Clock,
   Sparkles
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';

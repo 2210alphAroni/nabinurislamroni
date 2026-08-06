@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Terminal as TerminalIcon, X, Maximize2, Minimize2, Play, CornerDownLeft } from 'lucide-react';
+import { Terminal as TerminalIcon, X, Maximize2, Minimize2, CornerDownLeft } from 'lucide-react';
 import { personalInfo, projectsData, skillCategories, experiences } from '../data/portfolioData';
 
 interface TerminalModalProps {

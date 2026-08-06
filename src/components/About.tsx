@@ -41,7 +41,7 @@ export const About: React.FC = () => {
             <span>PROFILE & CAREER OBJECTIVE</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            About <span className="text-cyan-400">MD. Nabinur Islam Roni</span>
+            About <span className="text-cyan-400">Me</span>
           </h2>
           <p className="text-slate-400 text-sm font-sans">
             Detail-oriented Computer Operator & Full-Stack Software Developer based in Dhaka, Bangladesh.
@@ -85,7 +85,7 @@ export const About: React.FC = () => {
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <h3 className="text-2xl font-bold text-white flex items-center gap-2">
               <Monitor className="w-6 h-6 text-cyan-400" />
-              <span>Core Computer Skills</span>
+              <span>Computer Skills</span>
             </h3>
             <span className="text-xs font-mono text-cyan-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-800">
               Hardware • OS • Servers • Data

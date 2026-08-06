@@ -57,10 +57,10 @@ export const Header: React.FC<HeaderProps> = ({
   const navItems: { id: ViewTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
     { id: 'overview', label: 'Overview', icon: User },
     { id: 'about', label: 'About', icon: User },
-    { id: 'skills', label: 'Skills (3D Matrix)', icon: Code2 },
-    { id: 'experience', label: 'Experience & Edu', icon: Briefcase },
-    { id: 'projects', label: 'Projects Matrix', icon: Layers },
-    { id: 'resume', label: 'Interactive CV', icon: FileText },
+    { id: 'skills', label: 'Skills', icon: Code2 },
+    { id: 'experience', label: 'Experience & Education', icon: Briefcase },
+    { id: 'projects', label: 'Projects', icon: Layers },
+    { id: 'resume', label: 'My CV', icon: FileText },
     { id: 'contact', label: 'Contact', icon: Mail }
   ];
 
@@ -81,7 +81,7 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-600 p-0.5 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform duration-300 shrink-0">
               <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center font-mono font-bold text-cyan-400 text-base sm:text-lg">
-                NR
+                <img src="/logo.jpg" alt="Logo" />
               </div>
             </div>
             <div className="min-w-0">
@@ -89,13 +89,10 @@ export const Header: React.FC<HeaderProps> = ({
                 <span className="font-extrabold text-sm sm:text-base tracking-tight text-white group-hover:text-cyan-400 transition truncate">
                   {personalInfo.shortName}
                 </span>
-                <span className="hidden md:inline-block px-2 py-0.5 text-[10px] font-mono bg-cyan-950 text-cyan-300 border border-cyan-800/50 rounded-full">
-                  3D PORTFOLIO
-                </span>
               </div>
               <p className="text-[10px] sm:text-[11px] font-mono text-slate-400 flex items-center gap-1 truncate">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                <span className="truncate">Full-Stack Dev</span>
+                <span className="truncate">Full-Stack Engineer</span>
               </p>
             </div>
           </div>

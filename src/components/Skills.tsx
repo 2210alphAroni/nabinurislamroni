@@ -32,7 +32,7 @@ export const Skills: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center space-x-2 bg-purple-950/80 text-purple-300 border border-purple-800/50 px-3 py-1 rounded-full text-xs font-mono">
             <Zap className="w-3.5 h-3.5 text-purple-400" />
-            <span>3D INTERACTIVE TECHNICAL MATRIX</span>
+            <span>INTERACTIVE TECHNICAL Skills</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Skills & <span className="text-cyan-400">Technical Proficiency</span>
@@ -129,14 +129,14 @@ export const Skills: React.FC = () => {
         {/* All Tech Stack Cloud */}
         <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 text-center space-y-3">
           <h4 className="text-sm font-mono font-bold text-slate-300 uppercase tracking-wider">
-            Full Developer Technology Stack
+            Developer Technology Stack
           </h4>
           <div className="flex flex-wrap justify-center gap-2 font-mono text-xs">
             {[
-              "Python", "JavaScript", "Django", "Django DRF", "Next.js", "React.js",
-              "PostgreSQL", "SQL Server", "MongoDB Atlas", "SQLite", "Docker", "Linux VPS",
-              "TailwindCSS", "Bootstrap 5", "AngularJS", "Node.js", "Express", "REST API",
-              "Swagger", "ThunderClient", "Git", "GitHub", "Redis", "ASP.NET Core", "Dapper"
+              "Python", "JavaScript", "Django DRF", "Next.js",
+              "PostgreSQL", "SQL Server", "MongoDB Atlas", "Docker", "Linux VPS",
+              "TailwindCSS", "Bootstrap 5", "AngularJS", "REST API","Swagger", "ThunderClient", 
+              "Git", "GitHub", "Redis", "ASP.NET Core", "Dapper", "Daphne"
             ].map((tech, i) => (
               <span
                 key={i}

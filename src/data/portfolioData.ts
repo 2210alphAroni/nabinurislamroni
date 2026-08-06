@@ -2,16 +2,16 @@ import { Project, SkillCategory, Experience, Education, Certification, Reference
 
 export const personalInfo = {
   name: "MD. Nabinur Islam Roni",
-  shortName: "Nabinur Roni",
+  shortName: "NIR",
   title: "Computer Operator | Full-Stack Software Developer",
   subTitles: ["Jr. Backend Developer", "Full-Stack Software Engineer", "Computer Operator"],
   address: "3B, Swopnopranto, Namapara, Kawlar, Dakhinkhan, Dhaka-1230, Bangladesh",
   phone: "+8801608203690",
   email: "nabinuri80@gmail.com",
-  github: "https://github.com/alphAroni",
+  github: "https://github.com/2210alphAroni/",
   githubUsername: "alphAroni",
-  linkedin: "https://linkedin.com/in/nabinur",
-  portfolio: "https://roniportfolio.dev",
+  linkedin: "https://www.linkedin.com/in/md-nabinur-islam-roni-46b894373/",
+  portfolio: "https://nabinurislamroni.me",
   availability: "Available for Full-time Roles & Remote Projects",
   careerObjective: "Detail-oriented and computer-proficient professional with hands-on experience in software systems, database management, and server/system administration. Seeking a Computer Operator position or Full-Stack/Backend Developer role to apply strong computer literacy, data management skills, and a disciplined, clean-work-standard approach to support smooth day-to-day operations."
 };
@@ -57,10 +57,10 @@ export const skillCategories: SkillCategory[] = [
     iconName: "Code2",
     color: "from-cyan-500 to-blue-600",
     skills: [
-      { name: "Python", level: 94, experience: "3+ Years", tag: "Best" },
-      { name: "JavaScript (ES6+)", level: 92, experience: "3+ Years", tag: "Best" },
-      { name: "CSS3 / HTML5", level: 95, experience: "4 Years", tag: "Proficient" },
-      { name: "SQL (PostgreSQL / T-SQL)", level: 88, experience: "2+ Years", tag: "Proficient" }
+      { name: "Python", level: 80, experience: "1+ Years", tag: "Best" },
+      { name: "JavaScript", level: 80, experience: "1+ Years", tag: "Proficient" },
+      { name: "CSS3 / HTML5", level: 90, experience: "1+ Years", tag: "Proficient" },
+      { name: "SQL-Server (PostgreSQL)", level: 70, experience: "1+ Years", tag: "Proficient" }
     ]
   },
   {
@@ -68,11 +68,10 @@ export const skillCategories: SkillCategory[] = [
     iconName: "Layers",
     color: "from-purple-500 to-indigo-600",
     skills: [
-      { name: "Django & DRF", level: 90, experience: "2 Years", tag: "Proficient" },
-      { name: "ReactJS & Next.js", level: 88, experience: "2+ Years", tag: "Proficient" },
-      { name: "TailwindCSS & Bootstrap 5", level: 94, experience: "3 Years", tag: "Proficient" },
-      { name: "Node.js & Express", level: 85, experience: "2 Years", tag: "Proficient" },
-      { name: "AngularJS & SaaS", level: 82, experience: "1.5 Years", tag: "Familiar" }
+      { name: "Django & DRF", level: 80, experience: "1+ Years", tag: "Proficient" },
+      { name: "Next.js", level: 60, experience: "1+ Years", tag: "Proficient" },
+      { name: "TailwindCSS & Bootstrap 5", level: 80, experience: "1+ Years", tag: "Proficient" },
+      { name: "AngularJS", level: 80, experience: "1+ Years", tag: "Proficient" }
     ]
   },
   {
@@ -80,11 +79,11 @@ export const skillCategories: SkillCategory[] = [
     iconName: "Database",
     color: "from-emerald-500 to-teal-600",
     skills: [
-      { name: "PostgreSQL", level: 88, experience: "2+ Years", tag: "Proficient" },
-      { name: "MongoDB Atlas", level: 86, experience: "2 Years", tag: "Proficient" },
-      { name: "SQL Server (Dapper / T-SQL)", level: 84, experience: "1.5 Years", tag: "Proficient" },
-      { name: "SQLite", level: 90, experience: "3 Years", tag: "Proficient" },
-      { name: "Redis", level: 80, experience: "1 Year", tag: "Familiar" }
+      { name: "PostgreSQL", level: 80, experience: "1+ Years", tag: "Proficient" },
+      { name: "MongoDB Atlas", level: 80, experience: "1+ Years", tag: "Proficient" },
+      { name: "SQL Server (Dapper)", level: 84, experience: "8 Months", tag: "Proficient" },
+      { name: "SQLite", level: 90, experience: "1+ Years", tag: "Proficient" },
+      { name: "Redis", level: 70, experience: "5 Months", tag: "Familiar" }
     ]
   },
   {
@@ -92,11 +91,11 @@ export const skillCategories: SkillCategory[] = [
     iconName: "Cpu",
     color: "from-amber-500 to-orange-600",
     skills: [
-      { name: "Git & GitHub", level: 92, experience: "3 Years", tag: "Proficient" },
-      { name: "Docker & Containerization", level: 84, experience: "1.5 Years", tag: "Proficient" },
-      { name: "VPS Setup & Linux Admin", level: 82, experience: "2 Years", tag: "Proficient" },
-      { name: "REST API & Swagger/Docs", level: 94, experience: "3 Years", tag: "Best" },
-      { name: "ThunderClient & DevTools", level: 90, experience: "2.5 Years", tag: "Proficient" }
+      { name: "Git & GitHub", level: 90, experience: "1.5 Years", tag: "Proficient" },
+      { name: "Docker & Containerization", level: 40, experience: "1 Months", tag: "Proficient" },
+      { name: "VPS Setup & Linux Admin", level: 80, experience: "5 Months", tag: "Proficient" },
+      { name: "REST API & Swagger/Docs & Postman", level: 90, experience: "9 Months", tag: "Best" },
+      { name: "ThunderClient & DevTools", level: 60, experience: "1+ Years", tag: "Proficient" }
     ]
   }
 ];

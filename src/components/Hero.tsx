@@ -17,13 +17,11 @@ import { ViewTab } from '../types';
 interface HeroProps {
   onSelectView: (view: ViewTab) => void;
   onOpenTerminal: () => void;
-  onDownloadResume: () => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({
   onSelectView,
   onOpenTerminal,
-  onDownloadResume
 }) => {
   return (
     <section className="relative min-h-[calc(100vh-5rem)] flex items-center py-12 lg:py-20 overflow-hidden">
@@ -37,14 +35,6 @@ export const Hero: React.FC<HeroProps> = ({
             transition={{ duration: 0.6 }}
             className="lg:col-span-7 space-y-6"
           >
-            {/* Top Status Pill */}
-            <div className="inline-flex items-center space-x-2 bg-slate-900/90 border border-cyan-500/30 px-3.5 py-1.5 rounded-full text-xs font-mono text-cyan-300 shadow-lg shadow-cyan-500/10">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
-              </span>
-              <span>NEXTGEN 3D PORTFOLIO & CV MATRIX</span>
-            </div>
 
             {/* Main Headline */}
             <div className="space-y-2">
@@ -61,7 +51,7 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Sub-headline & Career Objective Summary */}
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl font-sans">
-              Detail-oriented and computer-proficient developer with hands-on experience in software systems, database management, server/system administration, Python/Django, React, Next.js, and PostgreSQL.
+              Detail-oriented and computer-proficient developer with hands-on experience in software systems, database management, server/system administration, Python/Django, Angular.js, Next.js, and PostgreSQL.
             </p>
 
             {/* Contact Badges Row */}
@@ -82,7 +72,7 @@ export const Hero: React.FC<HeroProps> = ({
               </a>
               <span className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900/80 text-slate-400 rounded-lg border border-slate-800">
                 <MapPin className="w-3.5 h-3.5 text-rose-400" />
-                <span>Dakhinkhan, Dhaka-1230, Bangladesh</span>
+                <span>Kawla-Namapara; Dakhinkhan, Dhaka-1230, Bangladesh</span>
               </span>
             </div>
 
@@ -114,16 +104,8 @@ export const Hero: React.FC<HeroProps> = ({
                 onClick={() => onSelectView('projects')}
                 className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm shadow-xl shadow-cyan-500/25 transition group"
               >
-                <span>Explore Projects Matrix</span>
+                <span>Explore Projects</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
-              </button>
-
-              <button
-                onClick={onDownloadResume}
-                className="flex items-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40 font-bold text-sm shadow-lg transition"
-              >
-                <Download className="w-4 h-4 text-cyan-400" />
-                <span>Download CV (PDF)</span>
               </button>
 
               <button
@@ -139,10 +121,10 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-slate-800/80">
               <div className="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80">
                 <span className="block text-xl font-extrabold text-cyan-400 font-mono">3.45</span>
-                <span className="text-[11px] text-slate-400 font-sans">BSc CS CGPA (IUBAT)</span>
+                <span className="text-[11px] text-slate-400 font-sans">BSc CSE CGPA (IUBAT University)</span>
               </div>
               <div className="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80">
-                <span className="block text-xl font-extrabold text-purple-400 font-mono">7+</span>
+                <span className="block text-xl font-extrabold text-purple-400 font-mono">5+</span>
                 <span className="text-[11px] text-slate-400 font-sans">Full-Stack Projects</span>
               </div>
               <div className="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80">

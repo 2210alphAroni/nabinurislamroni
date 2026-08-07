@@ -19,7 +19,7 @@ export const Projects: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeModalProject, setActiveModalProject] = useState<Project | null>(null);
 
-  const categories = ['All', 'Full-Stack', 'E-Commerce', 'Utility', 'Mobile/Desktop', 'Backend', 'Frontend'];
+  const categories = ['All', 'Full-Stack', 'E-Commerce', 'Utility', 'Mobile/Desktop', 'Frontend'];
 
   const filteredProjects = projectsData.filter((p) => {
     const matchesCategory = selectedCategory === 'All' || p.category === selectedCategory;
@@ -39,7 +39,7 @@ export const Projects: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center space-x-2 bg-rose-950/80 text-rose-300 border border-rose-800/50 px-3 py-1 rounded-full text-xs font-mono">
             <Sparkles className="w-3.5 h-3.5 text-rose-400" />
-            <span>PORTFOLIO SHOWCASE MATRIX</span>
+            <span>PORTFOLIO SHOWCASE</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Featured <span className="text-cyan-400">Projects</span>

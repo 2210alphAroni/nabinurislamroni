@@ -100,7 +100,7 @@ ${referenceInfo.name} (${referenceInfo.designation}) - ${referenceInfo.email}
             <button
               onClick={() =>
                 window.open(
-                  "https://drive.google.com/uc?export=download&id=YOUR_FILE_ID",
+                  "https://drive.google.com/file/d/1uEJzQacuh7NHOq6a0NY8KaXJ5iYkj44w/view?usp=drive_link",
                   "_blank",
                 )
               }

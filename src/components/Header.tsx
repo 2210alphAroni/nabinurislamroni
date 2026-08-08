@@ -29,7 +29,7 @@ interface HeaderProps {
   onSelectView: (view: ViewTab) => void;
   onOpenCommandPalette: () => void;
   onOpenTerminal: () => void;
-  onDownloadResume: () => void;
+  // onDownloadResume: () => void;
   darkMode: boolean;
   onToggleDarkMode: () => void;
   soundEnabled: boolean;
@@ -44,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({
   onSelectView,
   onOpenCommandPalette,
   onOpenTerminal,
-  onDownloadResume,
+  // onDownloadResume,
   darkMode,
   onToggleDarkMode,
   soundEnabled,
@@ -186,13 +186,13 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             {/* Resume CV Download Button */}
-            <button
+            {/* <button
               onClick={onDownloadResume}
               className="flex items-center space-x-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-3.5 py-1.5 rounded-xl text-xs shadow-md shadow-cyan-500/20 transition"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Get CV</span>
-            </button>
+            </button> */}
           </div>
 
           {/* Mobile Right Quick Action Buttons & Menu Toggle */}
@@ -306,7 +306,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               <div className="grid grid-cols-2 gap-2">
                 {/* CV Download */}
-                <button
+                {/* <button
                   onClick={() => {
                     onDownloadResume();
                     setMobileMenuOpen(false);
@@ -315,7 +315,7 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <Download className="w-4 h-4" />
                   <span>Download CV</span>
-                </button>
+                </button> */}
 
                 {/* App Install */}
                 <button

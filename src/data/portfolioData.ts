@@ -11,6 +11,7 @@ export const personalInfo = {
   github: "https://github.com/2210alphAroni/",
   githubUsername: "alphAroni",
   linkedin: "https://www.linkedin.com/in/md-nabinur-islam-roni-46b894373/",
+  whatsapp: "https://wa.me/8801608203690?text=Hi%2C%20I%20saw%20your%20portfolio!",
   portfolio: "https://nabinurislamroni.me",
   availability: "Available for Full-time Roles & Remote Projects",
   careerObjective: "Detail-oriented and computer-proficient professional with hands-on experience in software systems, database management, and server/system administration. Seeking a Computer Operator position or Full-Stack/Backend Developer role to apply strong computer literacy, data management skills, and a disciplined, clean-work-standard approach to support smooth day-to-day operations."

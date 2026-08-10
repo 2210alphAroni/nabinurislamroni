@@ -15,6 +15,7 @@ import { ScreenBufferEffect } from './components/ScreenBufferEffect';
 import { CommandPalette } from './components/CommandPalette';
 import { TerminalModal } from './components/TerminalModal';
 import { PWAInstallPrompt } from './components/PWAInstallPrompt';
+import { WhatsAppButton } from './components/WhatsAppButton';
 
 export default function App() {
   const [currentView, setCurrentView] = useState<ViewTab>('overview');
@@ -193,6 +194,7 @@ export default function App() {
 
       {/* PWA Mobile & Laptop Installation Banner */}
       <PWAInstallPrompt />
+      <WhatsAppButton />
     </div>
   );
 }

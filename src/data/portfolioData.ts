@@ -166,6 +166,66 @@ export const educationList: Education[] = [
 
 export const projectsData: Project[] = [
   {
+    id: "supporting-manager",
+    title: "Supporting Manager",
+    tagline: "Support & Task Management Platform",
+    description: "Live support management web application for organizing support tasks, tracking activity, and improving team workflow.",
+    fullDescription: "Supporting Manager is a responsive web platform built to help teams manage support-related tasks and operational follow-ups from a clean dashboard interface. The project focuses on practical workflow organization, quick access to live actions, and a smooth frontend experience.",
+    stack: ["React", "JavaScript", "Tailwind CSS", "Vercel"],
+    category: "Frontend",
+    status: "Live",
+    liveUrl: "https://supporting-manager.vercel.app/",
+    featured: true,
+    imageBg: "from-cyan-600 via-blue-700 to-slate-900",
+    imageUrl: "https://picsum.photos/seed/supporting-manager/900/520",
+    keyFeatures: [
+      "Support task and workflow focused dashboard experience",
+      "Responsive frontend interface optimized for everyday use",
+      "Live deployment hosted on Vercel",
+      "Clean project structure ready for future feature expansion"
+    ]
+  },
+  {
+    id: "fruits-shop",
+    title: "Fruits Shop",
+    tagline: "Fresh Fruits E-Commerce Website",
+    description: "Live fruit shop storefront with product browsing, polished UI, and mobile-friendly shopping experience.",
+    fullDescription: "Fruits Shop is a modern e-commerce frontend for browsing fresh fruit products through a simple, responsive shopping interface. It is designed around product discovery, visual presentation, and fast access from mobile and desktop browsers.",
+    stack: ["React", "JavaScript", "Tailwind CSS", "Vercel"],
+    category: "E-Commerce",
+    status: "Live",
+    liveUrl: "https://fruits-shop-iota.vercel.app/",
+    featured: true,
+    imageBg: "from-lime-600 via-emerald-700 to-teal-900",
+    imageUrl: "https://picsum.photos/seed/fruits-shop/900/520",
+    keyFeatures: [
+      "Product-focused storefront layout for fruit items",
+      "Responsive shopping UI for mobile and desktop screens",
+      "Fast static deployment using Vercel",
+      "Ready for product image cards and catalog expansion"
+    ]
+  },
+  {
+    id: "lms-frontend",
+    title: "LMS",
+    tagline: "Learning Management System Interface",
+    description: "Live LMS frontend project with course-focused pages, learner-friendly navigation, and responsive layouts.",
+    fullDescription: "LMS Frontend is a learning management system interface created for presenting courses, educational content, and student-facing navigation in a clean web experience. The project emphasizes structured layouts, usability, and a deployable frontend foundation.",
+    stack: ["React", "JavaScript", "Tailwind CSS", "Vercel", "Next.js", "Strapi CMS"],
+    category: "Frontend",
+    status: "Live",
+    liveUrl: "https://lms-frontend-indol-chi.vercel.app/",
+    featured: true,
+    imageBg: "from-violet-600 via-fuchsia-700 to-slate-900",
+    imageUrl: "https://picsum.photos/seed/lms-frontend/900/520",
+    keyFeatures: [
+      "Course and learning-content focused frontend structure",
+      "Student-friendly navigation and responsive page layout",
+      "Live Vercel deployment",
+      "Prepared for future LMS features and image-backed project cards"
+    ]
+  },
+  {
     id: "nextgen",
     title: "NEXTGen",
     tagline: "A Digital E-Commerce Website",
@@ -176,6 +236,7 @@ export const projectsData: Project[] = [
     status: "Private",
     featured: true,
     imageBg: "from-blue-600 via-indigo-700 to-purple-800",
+    imageUrl: "https://picsum.photos/seed/nextgen-store/900/520",
     keyFeatures: [
       "RESTful API architecture built with Django REST Framework",
       "PostgreSQL database with complex relational schemas & indexing",
@@ -194,6 +255,7 @@ export const projectsData: Project[] = [
     status: "Private",
     featured: true,
     imageBg: "from-purple-600 via-pink-700 to-rose-800",
+    imageUrl: "https://picsum.photos/seed/mailblast-app/900/520",
     keyFeatures: [
       "Unlimited batch sending queue with rate distribution",
       "Custom HTML drag-and-drop template editor",
@@ -214,6 +276,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://movbd.vercel.app",
     featured: true,
     imageBg: "from-red-600 via-rose-700 to-amber-800",
+    imageUrl: "https://picsum.photos/seed/movbd-movies/900/520",
     keyFeatures: [
       "Real-time movie search & genre filtration engine",
       "Embedded YouTube trailer modal player",
@@ -233,6 +296,7 @@ export const projectsData: Project[] = [
     codeUrl: "https://github.com/2210alphAroni/PSBSProject",
     featured: false,
     imageBg: "from-cyan-600 via-teal-700 to-emerald-800",
+    imageUrl: "https://picsum.photos/seed/photography-booking/900/520",
     keyFeatures: [
       "Lightweight Dapper ORM queries for high-speed SQL Server interaction",
       "ASP.NET Core Web API backend with structured endpoint controllers",
@@ -252,6 +316,7 @@ export const projectsData: Project[] = [
     codeUrl: "https://github.com/2210alphAroni/Device-Zone-E-Commerce-Website",
     featured: false,
     imageBg: "from-emerald-600 via-green-700 to-teal-900",
+    imageUrl: "https://picsum.photos/seed/device-zone/900/520",
     keyFeatures: [
       "Django ORM relational schema for categories, products, and cart items",
       "Session cart management & instant item counter",
@@ -272,6 +337,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://ramadantracker-wcn0.onrender.com/",
     featured: true,
     imageBg: "from-amber-600 via-yellow-600 to-emerald-800",
+    imageUrl: "https://picsum.photos/seed/ramadan-tracker/900/520",
     keyFeatures: [
       "Live countdown timer to Sehri and Iftar for major Bangladesh districts",
       "Daily fasting completion status logger with localStorage persistence",
@@ -292,6 +358,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://ticketkati.vercel.app/",
     featured: true,
     imageBg: "from-sky-600 via-blue-700 to-indigo-800",
+    imageUrl: "https://picsum.photos/seed/ticketkati/900/520",
     keyFeatures: [
       "Interactive 2x2 and 2x1 bus seat layout picker",
       "Dynamic route calculation, pricing, and departure timetables",

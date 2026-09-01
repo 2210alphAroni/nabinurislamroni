@@ -13,6 +13,7 @@ export interface Project {
   liveUrl?: string;
   featured: boolean;
   imageBg: string;
+  imageUrl?: string;
   keyFeatures: string[];
 }
 

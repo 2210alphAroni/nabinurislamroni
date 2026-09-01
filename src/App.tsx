@@ -116,7 +116,7 @@ export default function App() {
       />
 
       {/* Main Content Sections Routing */}
-      <main className="relative z-10">
+      <main className="relative">
         {currentView === 'overview' && (
           <>
             <Hero

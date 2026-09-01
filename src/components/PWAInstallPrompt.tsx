@@ -112,12 +112,12 @@ export const PWAInstallPrompt: React.FC = () => {
       {/* Full Installation Guide Modal for All Platforms */}
       <AnimatePresence>
         {showGuideModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+          <div className="fixed inset-0 z-[80] overflow-y-auto bg-slate-950/80 px-3 pb-6 pt-24 backdrop-blur-md sm:flex sm:items-center sm:justify-center sm:p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-6 shadow-2xl relative font-sans text-slate-200"
+              className="relative mx-auto w-full max-w-lg space-y-5 rounded-2xl border border-slate-800 bg-slate-900 p-4 font-sans text-slate-200 shadow-2xl sm:space-y-6 sm:p-6"
             >
               <button
                 onClick={() => setShowGuideModal(false)}

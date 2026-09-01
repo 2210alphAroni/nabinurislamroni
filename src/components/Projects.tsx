@@ -96,6 +96,18 @@ export const Projects: React.FC = () => {
               className="bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-6 shadow-xl flex flex-col justify-between transition duration-300 group relative overflow-hidden"
             >
               <div className="space-y-4">
+                <div className={`relative aspect-[16/9] overflow-hidden rounded-xl border border-slate-800 bg-gradient-to-br ${project.imageBg}`}>
+                  {project.imageUrl && (
+                    <img
+                      src={project.imageUrl}
+                      alt={`${project.title} preview`}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-slate-950/20" />
+                </div>
+
                 {/* Header Banner */}
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded bg-slate-950 text-cyan-400 border border-slate-800">
@@ -182,16 +194,18 @@ export const Projects: React.FC = () => {
         {/* Detailed Modal */}
         <AnimatePresence>
           {activeModalProject && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+            <div className="fixed inset-0 z-[80] overflow-y-auto bg-slate-950/85 backdrop-blur-md">
+              <div className="flex min-h-dvh items-start justify-center px-3 pb-6 pt-24 sm:px-4 sm:py-8">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="w-full max-w-2xl bg-slate-900 border border-cyan-500/40 rounded-2xl shadow-2xl p-6 sm:p-8 space-y-6 relative max-h-[90vh] overflow-y-auto"
+                className="relative w-full max-w-2xl space-y-5 rounded-2xl border border-cyan-500/40 bg-slate-900 p-4 shadow-2xl sm:space-y-6 sm:p-8"
               >
                 <button
                   onClick={() => setActiveModalProject(null)}
-                  className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white bg-slate-950 rounded-xl border border-slate-800"
+                  className="sticky left-full top-3 z-10 -mb-10 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-800 bg-slate-950 text-slate-400 transition hover:text-white sm:absolute sm:right-4 sm:top-4 sm:mb-0"
+                  aria-label="Close project details"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -239,13 +253,13 @@ export const Projects: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-slate-800 flex items-center justify-end space-x-3">
+                <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-800 pt-4">
                   {activeModalProject.codeUrl && (
                     <a
                       href={activeModalProject.codeUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-slate-950 hover:bg-slate-800 text-slate-200 rounded-xl border border-slate-800 font-mono text-xs transition"
+                      className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950 px-4 py-2 font-mono text-xs text-slate-200 transition hover:bg-slate-800"
                     >
                       <Github className="w-4 h-4" />
                       <span>Source Code</span>
@@ -256,7 +270,7 @@ export const Projects: React.FC = () => {
                       href={activeModalProject.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-2 px-5 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold rounded-xl text-xs shadow-lg transition"
+                      className="flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-2 text-xs font-extrabold text-slate-950 shadow-lg transition hover:bg-cyan-400"
                     >
                       <ExternalLink className="w-4 h-4" />
                       <span>Live Preview</span>
@@ -264,6 +278,7 @@ export const Projects: React.FC = () => {
                   )}
                 </div>
               </motion.div>
+              </div>
             </div>
           )}
         </AnimatePresence>

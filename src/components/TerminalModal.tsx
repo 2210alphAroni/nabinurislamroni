@@ -158,13 +158,13 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-slate-950/80 px-3 pb-6 pt-24 backdrop-blur-md sm:items-center sm:p-4">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className={`w-full bg-slate-950 border border-cyan-500/40 rounded-2xl shadow-2xl overflow-hidden font-mono flex flex-col transition-all duration-300 ${
-              isExpanded ? 'h-[90vh] max-w-5xl' : 'h-[500px] max-w-2xl'
+            className={`flex w-full flex-col overflow-hidden rounded-2xl border border-cyan-500/40 bg-slate-950 font-mono shadow-2xl transition-all duration-300 ${
+              isExpanded ? 'h-[calc(100dvh-7.5rem)] max-w-5xl sm:h-[90vh]' : 'h-[min(500px,calc(100dvh-7.5rem))] max-w-2xl'
             }`}
           >
             {/* Window Top Title Bar */}

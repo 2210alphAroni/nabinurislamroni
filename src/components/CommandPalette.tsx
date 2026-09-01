@@ -57,12 +57,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-950/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-[80] overflow-y-auto bg-slate-950/80 px-3 pb-6 pt-24 backdrop-blur-md sm:px-4 sm:pt-20">
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: -20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
-            className="w-full max-w-xl bg-slate-900 border border-cyan-500/30 rounded-2xl shadow-2xl overflow-hidden font-sans"
+            className="mx-auto w-full max-w-xl overflow-hidden rounded-2xl border border-cyan-500/30 bg-slate-900 font-sans shadow-2xl"
           >
             {/* Search Input Bar */}
             <div className="flex items-center px-4 py-3.5 border-b border-slate-800 bg-slate-950/60">
@@ -98,7 +98,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                         <div className="p-2 rounded-lg bg-slate-800 group-hover:bg-cyan-900/50 text-cyan-400">
                           <Icon className="w-4 h-4" />
                         </div>
-                        <span className="font-medium text-sm text-slate-200 group-hover:text-white">{cmd.label}</span>
+                        <span className="min-w-0 break-words text-sm font-medium text-slate-200 group-hover:text-white">{cmd.label}</span>
                       </div>
                       <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-1 transition" />
                     </button>

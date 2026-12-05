@@ -103,6 +103,19 @@ export const skillCategories: SkillCategory[] = [
 
 export const experiences: Experience[] = [
   {
+    id: "rater-pathsala",
+    role: "Assistant Teacher",
+    company: "Rater Pathsala",
+    location: "Barati, Nardana, Mirzapur, Tangail",
+    period: "10 October 2026 - Present",
+    type: "Job",
+    points: [
+      "Teaching ICT and Physics classes.",
+      "Assisting students with classwork and understanding of ICT and Physics topics."
+    ],
+    techStack: ["ICT", "Physics"]
+  },
+  {
     id: "wtsolvers",
     role: "Jr. Backend Developer",
     company: "WTSolvers",
@@ -139,7 +152,7 @@ export const educationList: Education[] = [
     program: "BSc in Computer Science",
     major: "Computer Science & Engineering",
     result: "CGPA: 3.45 / 4.00",
-    year: "Jan 2022 – Jan 2026",
+    year: "Jan 2022 – Dec 2025",
     location: "Dhaka, Bangladesh",
     highlights: ["Active in Internal Programming Contests", "Coursework in Data Structures, Algorithms, DBMS, and Software Engineering"]
   },
@@ -166,18 +179,118 @@ export const educationList: Education[] = [
 
 export const projectsData: Project[] = [
   {
+    id: "resume-cv-maker",
+    title: "Resume CV Maker",
+    tagline: "Free CV & Resume Builder for Students & Freshers",
+    description: "Free CV and resume builder for students and freshers with 20 unique templates, step-by-step builder and one-click PDF download.",
+    fullDescription: "Resume CV Maker is a free CV and resume builder for students and freshers, built with React, Vite and Firebase. It offers 20 unique templates, a step-by-step builder and one-click PDF download — a Resume is exactly 1 page and a CV is 2–4 pages — with Google sign-in and a per-user dashboard.",
+    stack: ["React", "Vite", "Firebase", "PWA"],
+    category: "Full-Stack",
+    status: "Live",
+    liveUrl: "https://resume-cv-maker-bd.web.app",
+    featured: true,
+    imageBg: "from-emerald-600 via-green-700 to-teal-900",
+    imageUrl: "/projects/resume-cv-maker.jpg",
+    keyFeatures: [
+      "20 unique CV and resume templates",
+      "Step-by-step builder with one-click PDF download",
+      "Resume exactly 1 page, CV 2–4 pages",
+      "Google sign-in with per-user dashboard"
+    ]
+  },
+  {
+    id: "wifi-scanner",
+    title: "WiFi Scanner",
+    tagline: "Android WiFi Scanner App",
+    description: "Nearby WiFi scanner with live signal meter, best-channel advice, speed test, signal map, security check and WiFi QR scan/generate. Distributed via its APKPure listing.",
+    fullDescription: "WiFi Scanner is a native Android app for scanning nearby WiFi with a live signal meter, best-channel advice, speed test, signal map and security check. Its WiFi QR scan/generate auto-detects a WiFi QR and shows the name and password immediately. The app is distributed through its APKPure listing (linked here), not a website.",
+    stack: ["Android", "Java"],
+    category: "Mobile/Desktop",
+    status: "Live",
+    liveUrl: "https://apkpure.com/p/com.maisha.wifiscanner.app",
+    featured: true,
+    imageBg: "from-sky-600 via-blue-700 to-indigo-800",
+    imageUrl: "/projects/wifi-scanner.jpg",
+    keyFeatures: [
+      "Live signal meter and best-channel advice",
+      "Speed test and signal map",
+      "Security check for nearby networks",
+      "WiFi QR scan/generate that auto-detects a QR and shows name and password immediately"
+    ]
+  },
+  {
+    id: "ai-hisab-nikash",
+    title: "AI Hisab Nikash",
+    tagline: "Smart Expense Tracker",
+    description: "Smart daily income-expense tracker with AI quick entry in Bangla/English, 55 income-expense categories, month summary, month-to-month comparison, AI advice and daily reminders.",
+    fullDescription: "AI Hisab Nikash is a smart daily income-expense tracker with AI quick entry in Bangla/English (type or voice), 55 income-expense categories, month summary, month-to-month comparison, AI advice and daily reminders with offline catch-up.",
+    stack: ["FastAPI", "PostgreSQL", "Python", "JavaScript", "PWA"],
+    category: "Full-Stack",
+    status: "Live",
+    liveUrl: "https://hishab-nikash-production.up.railway.app",
+    featured: true,
+    imageBg: "from-amber-600 via-yellow-600 to-emerald-800",
+    imageUrl: "/projects/ai-hisab-nikash.jpg",
+    keyFeatures: [
+      "AI quick entry in Bangla/English, by typing or voice",
+      "55 income-expense categories with month summary",
+      "Month-to-month comparison and AI advice",
+      "Daily reminders with offline catch-up"
+    ]
+  },
+  {
+    id: "nns",
+    title: "NNS - Namaz Notification System",
+    tagline: "Location-based Prayer-Time App",
+    description: "Location-based prayer-time app with village-mosque calculation, hourly and 10-minute reminders, Azan and Jamaat notifications and offline prayer times.",
+    fullDescription: "NNS (Namaz Notification System) is a location-based prayer-time app with the village-mosque calculation (Islamic Foundation Bangladesh, Karachi method, Hanafi Asr), hourly and 10-minute reminders before each prayer, Azan and Jamaat notifications, and offline prayer times.",
+    stack: ["PWA", "JavaScript", "Netlify Functions", "Web Push", "Capacitor"],
+    category: "Utility",
+    status: "Live",
+    liveUrl: "https://nns-namaz-bd.web.app",
+    featured: true,
+    imageBg: "from-teal-600 via-emerald-700 to-slate-900",
+    imageUrl: "/projects/nns.jpg",
+    keyFeatures: [
+      "Village-mosque calculation: Islamic Foundation Bangladesh, Karachi method, Hanafi Asr",
+      "Hourly reminders, then every 10 minutes in the final hour",
+      "Azan and Jamaat notifications",
+      "Offline prayer times"
+    ]
+  },
+  {
+    id: "barati-cable-network",
+    title: "Barati Cable Network",
+    tagline: "Digital WiFi Khata",
+    description: "Digital ledger for a local WiFi ISP replacing manual 12-month cards — around 350 customers, gram/para search, monthly billing by real calendar months and due tracking.",
+    fullDescription: "Barati Cable Network is a digital ledger for a local WiFi ISP, replacing manual 12-month cards. It covers around 350 customers with gram/para search, monthly billing by real calendar months and due tracking.",
+    stack: ["React", "TypeScript", "Tailwind CSS", "Firebase", "PWA"],
+    category: "Full-Stack",
+    status: "Live",
+    liveUrl: "https://bcn-barati-cable-network.web.app",
+    featured: true,
+    imageBg: "from-blue-600 via-indigo-700 to-purple-800",
+    imageUrl: "/projects/barati-cable-network.jpg",
+    keyFeatures: [
+      "Digital 12-month customer cards replacing the manual khata",
+      "Around 350 WiFi customers",
+      "Gram/para search",
+      "Monthly billing by real calendar months with due tracking"
+    ]
+  },
+  {
     id: "supporting-manager",
     title: "Supporting Manager",
     tagline: "Support & Task Management Platform",
     description: "Live support management web application for organizing support tasks, tracking activity, and improving team workflow.",
     fullDescription: "Supporting Manager is a responsive web platform built to help teams manage support-related tasks and operational follow-ups from a clean dashboard interface. The project focuses on practical workflow organization, quick access to live actions, and a smooth frontend experience.",
-    stack: ["React", "JavaScript", "Tailwind CSS", "Vercel"],
+    stack: ["Next.js", "React", "JavaScript"],
     category: "Frontend",
     status: "Live",
     liveUrl: "https://supporting-manager.vercel.app/",
     featured: true,
     imageBg: "from-cyan-600 via-blue-700 to-slate-900",
-    imageUrl: "https://picsum.photos/seed/supporting-manager/900/520",
+    imageUrl: "/projects/supporting-manager.jpg",
     keyFeatures: [
       "Support task and workflow focused dashboard experience",
       "Responsive frontend interface optimized for everyday use",
@@ -191,13 +304,13 @@ export const projectsData: Project[] = [
     tagline: "Fresh Fruits E-Commerce Website",
     description: "Live fruit shop storefront with product browsing, polished UI, and mobile-friendly shopping experience.",
     fullDescription: "Fruits Shop is a modern e-commerce frontend for browsing fresh fruit products through a simple, responsive shopping interface. It is designed around product discovery, visual presentation, and fast access from mobile and desktop browsers.",
-    stack: ["React", "JavaScript", "Tailwind CSS", "Vercel"],
+    stack: ["Next.js", "React", "JavaScript"],
     category: "E-Commerce",
     status: "Live",
     liveUrl: "https://fruits-shop-iota.vercel.app/",
     featured: true,
     imageBg: "from-lime-600 via-emerald-700 to-teal-900",
-    imageUrl: "https://picsum.photos/seed/fruits-shop/900/520",
+    imageUrl: "/projects/fruits-shop.jpg",
     keyFeatures: [
       "Product-focused storefront layout for fruit items",
       "Responsive shopping UI for mobile and desktop screens",
@@ -206,37 +319,16 @@ export const projectsData: Project[] = [
     ]
   },
   {
-    id: "lms-frontend",
-    title: "LMS",
-    tagline: "Learning Management System Interface",
-    description: "Live LMS frontend project with course-focused pages, learner-friendly navigation, and responsive layouts.",
-    fullDescription: "LMS Frontend is a learning management system interface created for presenting courses, educational content, and student-facing navigation in a clean web experience. The project emphasizes structured layouts, usability, and a deployable frontend foundation.",
-    stack: ["React", "JavaScript", "Tailwind CSS", "Vercel", "Next.js", "Strapi CMS"],
-    category: "Frontend",
-    status: "Live",
-    liveUrl: "https://lms-frontend-indol-chi.vercel.app/",
-    featured: true,
-    imageBg: "from-violet-600 via-fuchsia-700 to-slate-900",
-    imageUrl: "https://picsum.photos/seed/lms-frontend/900/520",
-    keyFeatures: [
-      "Course and learning-content focused frontend structure",
-      "Student-friendly navigation and responsive page layout",
-      "Live Vercel deployment",
-      "Prepared for future LMS features and image-backed project cards"
-    ]
-  },
-  {
     id: "nextgen",
     title: "NEXTGen",
     tagline: "A Digital E-Commerce Website",
     description: "Enterprise digital store platform engineered with Django REST Framework backend and Next.js modern frontend.",
     fullDescription: "NEXTGen is a modern digital marketplace designed for selling software, digital subscriptions, and online assets. Built with a robust Django REST Framework backend connected to a PostgreSQL relational database, it features automated checkout processing, JWT authorization, rate-limiting API security, and an ultra-fast NextJS client interface.",
-    stack: ["Django DRF", "PostgreSQL", "NextJS", "Tailwind CSS"],
+    stack: ["Django DRF", "PostgreSQL", "NextJS"],
     category: "E-Commerce",
     status: "Private",
     featured: true,
     imageBg: "from-blue-600 via-indigo-700 to-purple-800",
-    imageUrl: "https://picsum.photos/seed/nextgen-store/900/520",
     keyFeatures: [
       "RESTful API architecture built with Django REST Framework",
       "PostgreSQL database with complex relational schemas & indexing",
@@ -250,12 +342,11 @@ export const projectsData: Project[] = [
     tagline: "Unlimited Email Sending Desktop App & Website",
     description: "High-throughput bulk email broadcasting platform with email queue processing and detailed delivery analytics.",
     fullDescription: "MailBlast allows users and enterprises to manage email marketing campaigns without artificial sending caps. Featuring both a desktop GUI application and web dashboard, it handles queue management, custom HTML email template rendering, subscriber list segmentation, and MongoDB Atlas cloud logging.",
-    stack: ["React", "Node.js", "Express", "MongoDB Atlas", "Tailwind CSS"],
+    stack: ["React", "Node.js", "Express", "MongoDB Atlas"],
     category: "Mobile/Desktop",
     status: "Private",
     featured: true,
     imageBg: "from-purple-600 via-pink-700 to-rose-800",
-    imageUrl: "https://picsum.photos/seed/mailblast-app/900/520",
     keyFeatures: [
       "Unlimited batch sending queue with rate distribution",
       "Custom HTML drag-and-drop template editor",
@@ -276,7 +367,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://movbd.vercel.app",
     featured: true,
     imageBg: "from-red-600 via-rose-700 to-amber-800",
-    imageUrl: "https://picsum.photos/seed/movbd-movies/900/520",
+    imageUrl: "/projects/movbd.jpg",
     keyFeatures: [
       "Real-time movie search & genre filtration engine",
       "Embedded YouTube trailer modal player",
@@ -296,7 +387,7 @@ export const projectsData: Project[] = [
     codeUrl: "https://github.com/2210alphAroni/PSBSProject",
     featured: false,
     imageBg: "from-cyan-600 via-teal-700 to-emerald-800",
-    imageUrl: "https://picsum.photos/seed/photography-booking/900/520",
+    imageUrl: "/projects/photography-booking.jpg",
     keyFeatures: [
       "Lightweight Dapper ORM queries for high-speed SQL Server interaction",
       "ASP.NET Core Web API backend with structured endpoint controllers",
@@ -316,7 +407,7 @@ export const projectsData: Project[] = [
     codeUrl: "https://github.com/2210alphAroni/Device-Zone-E-Commerce-Website",
     featured: false,
     imageBg: "from-emerald-600 via-green-700 to-teal-900",
-    imageUrl: "https://picsum.photos/seed/device-zone/900/520",
+    imageUrl: "/projects/device-zone.jpg",
     keyFeatures: [
       "Django ORM relational schema for categories, products, and cart items",
       "Session cart management & instant item counter",
@@ -337,7 +428,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://ramadantracker-wcn0.onrender.com/",
     featured: true,
     imageBg: "from-amber-600 via-yellow-600 to-emerald-800",
-    imageUrl: "https://picsum.photos/seed/ramadan-tracker/900/520",
+    imageUrl: "/projects/ramadan-tracker.jpg",
     keyFeatures: [
       "Live countdown timer to Sehri and Iftar for major Bangladesh districts",
       "Daily fasting completion status logger with localStorage persistence",
@@ -351,14 +442,14 @@ export const projectsData: Project[] = [
     tagline: "Bangladesh Bus Ticket System",
     description: "Modern online bus ticket reservation web platform featuring interactive bus seat grid selection and route management.",
     fullDescription: "TicketKati simplifies inter-city travel in Bangladesh by enabling passengers to search bus routes, select exact seat numbers on a visual bus layout, fill passenger details, and receive instant digital tickets.",
-    stack: ["React", "Next.js", "Tailwind CSS"],
+    stack: ["React", "Next.js"],
     category: "Frontend",
     status: "Live",
     codeUrl: "https://github.com/2210alphAroni/ticketkati",
     liveUrl: "https://ticketkati.vercel.app/",
     featured: true,
     imageBg: "from-sky-600 via-blue-700 to-indigo-800",
-    imageUrl: "https://picsum.photos/seed/ticketkati/900/520",
+    imageUrl: "/projects/ticketkati.jpg",
     keyFeatures: [
       "Interactive 2x2 and 2x1 bus seat layout picker",
       "Dynamic route calculation, pricing, and departure timetables",
@@ -376,23 +467,7 @@ export const certificationsAndAchievements: Certification[] = [
     date: "July 2025",
     details: "80-hour intensive hands-on software development training covering Django framework, REST APIs, database design, and web deployment.",
     badgeType: "Gold"
-  },
-  {
-    id: "cert-design-ai",
-    title: "Design System Thinking with AI",
-    issuer: "Grameenphone Academy",
-    date: "March 2026",
-    details: "Advanced course on applying artificial intelligence workflows in UI/UX design systems, component architecture, and rapid prototyping.",
-    badgeType: "Cyan"
-  },
-  {
-    id: "cert-ux-ai",
-    title: "UX Design Decision-Making with AI",
-    issuer: "Grameenphone Academy",
-    date: "March 2026",
-    details: "Data-driven UX research methodology, AI-driven accessibility testing, and user-centric decision framework.",
-    badgeType: "Purple"
-  },
+  },,
   {
     id: "cert-english",
     title: "English for Daily & Professional Use",
@@ -400,7 +475,23 @@ export const certificationsAndAchievements: Certification[] = [
     date: "February 2026",
     details: "Professional business communication, technical report writing, and international team collaboration.",
     badgeType: "Green"
-  },
+  },,
+  {
+    id: "cert-design-ai",
+    title: "Design System Thinking with AI",
+    issuer: "Grameenphone Academy",
+    date: "March 2026",
+    details: "Advanced course on applying artificial intelligence workflows in UI/UX design systems, component architecture, and rapid prototyping.",
+    badgeType: "Cyan"
+  },,
+  {
+    id: "cert-ux-ai",
+    title: "UX Design Decision-Making with AI",
+    issuer: "Grameenphone Academy",
+    date: "March 2026",
+    details: "Data-driven UX research methodology, AI-driven accessibility testing, and user-centric decision framework.",
+    badgeType: "Purple"
+  },,
   {
     id: "cert-internship",
     title: "Software Engineering Internship Certificate",
@@ -408,7 +499,7 @@ export const certificationsAndAchievements: Certification[] = [
     date: "October 2025 – January 2026",
     details: "Completed full-stack software development internship working on AngularJS, .NET Web API, and database solutions.",
     badgeType: "Cyan"
-  },
+  },,
   {
     id: "cert-contests",
     title: "Winner / Participant - Internal Programming Contests",

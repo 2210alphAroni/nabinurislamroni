@@ -61,7 +61,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Python", level: 80, experience: "1+ Years", tag: "Best" },
       { name: "JavaScript", level: 80, experience: "1+ Years", tag: "Proficient" },
       { name: "CSS3 / HTML5", level: 90, experience: "1+ Years", tag: "Proficient" },
-      { name: "SQL-Server (PostgreSQL)", level: 70, experience: "1+ Years", tag: "Proficient" }
+      { name: "SQL (PostgreSQL)", level: 70, experience: "1+ Years", tag: "Proficient" }
     ]
   },
   {
@@ -93,7 +93,7 @@ export const skillCategories: SkillCategory[] = [
     color: "from-amber-500 to-orange-600",
     skills: [
       { name: "Git & GitHub", level: 90, experience: "1.5 Years", tag: "Proficient" },
-      { name: "Docker & Containerization", level: 40, experience: "1 Months", tag: "Proficient" },
+      { name: "Docker & Containerization", level: 40, experience: "1 Month", tag: "Familiar" },
       { name: "VPS Setup & Linux Admin", level: 80, experience: "5 Months", tag: "Proficient" },
       { name: "REST API & Swagger/Docs & Postman", level: 90, experience: "9 Months", tag: "Best" },
       { name: "ThunderClient & DevTools", level: 60, experience: "1+ Years", tag: "Proficient" }
@@ -119,13 +119,13 @@ export const experiences: Experience[] = [
     id: "wtsolvers",
     role: "Jr. Backend Developer",
     company: "WTSolvers",
-    location: "Uttara, Dhaka, Bangladesh",
+    location: "Dhaka, Bangladesh",
     period: "April 2026 – August 2026",
     type: "Job",
     points: [
-      "Developing and maintaining server-side logic and database management systems with Python & Django.",
-      "Supporting server configuration, optimization, and VPS deployment tasks under senior engineering supervision.",
-      "Applying Clean Code, SOLID principles, and efficiency standards as per WTSolvers engineering guidelines."
+      "Developing and maintaining server-side logic and database management systems.",
+      "Supporting server configuration and optimization tasks under senior supervision.",
+      "Applying Clean Code and efficiency standards as per WTSolvers engineering guidelines."
     ],
     techStack: ["Python", "Django", "PostgreSQL", "Linux VPS", "REST API", "Clean Code"]
   },
@@ -139,7 +139,6 @@ export const experiences: Experience[] = [
     points: [
       "Built production-grade enterprise software solutions using AngularJS, .NET Web API, SQL Server & Bootstrap 5.",
       "Developed full-stack features for managing client bookings, service inquiries, and administrative workflows.",
-      "Optimized query speeds using Dapper ORM and enhanced user access controls."
     ],
     techStack: ["AngularJS", ".NET Web API", "SQL Server", "Dapper", "Bootstrap 5"]
   }
@@ -150,7 +149,7 @@ export const educationList: Education[] = [
     id: "iubat",
     institute: "IUBAT University (International University of Business Agriculture and Technology)",
     program: "BSc in Computer Science",
-    major: "Computer Science & Engineering",
+    major: "Computer Science",
     result: "CGPA: 3.45 / 4.00",
     year: "Jan 2022 – Dec 2025",
     location: "Dhaka, Bangladesh",
@@ -462,20 +461,20 @@ export const projectsData: Project[] = [
 export const certificationsAndAchievements: Certification[] = [
   {
     id: "cert-python-django",
-    title: "Python (Django) Professional Certification",
+    title: "Python (Django)",
     issuer: "ICT Division / Jagannath University (EDGE Program)",
     date: "July 2025",
     details: "80-hour intensive hands-on software development training covering Django framework, REST APIs, database design, and web deployment.",
     badgeType: "Gold"
-  },,
+  },
   {
     id: "cert-english",
-    title: "English for Daily & Professional Use",
+    title: "English for Daily Use",
     issuer: "Grameenphone Academy",
     date: "February 2026",
     details: "Professional business communication, technical report writing, and international team collaboration.",
     badgeType: "Green"
-  },,
+  },
   {
     id: "cert-design-ai",
     title: "Design System Thinking with AI",
@@ -483,7 +482,7 @@ export const certificationsAndAchievements: Certification[] = [
     date: "March 2026",
     details: "Advanced course on applying artificial intelligence workflows in UI/UX design systems, component architecture, and rapid prototyping.",
     badgeType: "Cyan"
-  },,
+  },
   {
     id: "cert-ux-ai",
     title: "UX Design Decision-Making with AI",
@@ -491,7 +490,7 @@ export const certificationsAndAchievements: Certification[] = [
     date: "March 2026",
     details: "Data-driven UX research methodology, AI-driven accessibility testing, and user-centric decision framework.",
     badgeType: "Purple"
-  },,
+  },
   {
     id: "cert-internship",
     title: "Software Engineering Internship Certificate",
@@ -499,7 +498,7 @@ export const certificationsAndAchievements: Certification[] = [
     date: "October 2025 – January 2026",
     details: "Completed full-stack software development internship working on AngularJS, .NET Web API, and database solutions.",
     badgeType: "Cyan"
-  },,
+  },
   {
     id: "cert-contests",
     title: "Winner / Participant - Internal Programming Contests",
@@ -512,7 +511,8 @@ export const certificationsAndAchievements: Certification[] = [
 
 export const referenceInfo: Reference = {
   name: "Mohammad Ashraful Islam",
-  designation: "Senior Lead Software Engineer",
+  designation: "Sr. Software Engineer",
+  company: "BKash LTD",
   email: "ashraful.py@gmail.com"
 };
 

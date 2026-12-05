@@ -124,12 +124,12 @@ export const Hero: React.FC<HeroProps> = ({
                 <span className="text-[11px] text-slate-400 font-sans">BSc CSE CGPA (IUBAT University)</span>
               </div>
               <div className="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80">
-                <span className="block text-xl font-extrabold text-purple-400 font-mono">5+</span>
+                <span className="block text-xl font-extrabold text-purple-400 font-mono">8+</span>
                 <span className="text-[11px] text-slate-400 font-sans">Full-Stack Projects</span>
               </div>
               <div className="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80">
-                <span className="block text-xl font-extrabold text-emerald-400 font-mono">2 Roles</span>
-                <span className="text-[11px] text-slate-400 font-sans">WTSolvers & TechStdio</span>
+                <span className="block text-xl font-extrabold text-emerald-400 font-mono">3 Roles</span>
+                <span className="text-[11px] text-slate-400 font-sans">Rater Pathsala, WTSolvers & TechStdio</span>
               </div>
               <div className="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80">
                 <span className="block text-xl font-extrabold text-amber-400 font-mono">PWA</span>

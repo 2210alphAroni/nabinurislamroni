@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Github, Linkedin, Mail, ArrowUpRight as ArrowUpRightIcon, ChevronDown as ChevronDownIcon } from 'lucide-react';
 import {
   personalInfo,
@@ -152,29 +152,91 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
 /* ----------------------------------- app ----------------------------------- */
 
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 640) setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+  }, []);
+
   return (
     <div id="home" className="min-h-screen bg-cream font-sans text-ink">
       {/* ------------------------------- nav ------------------------------- */}
       <header className="sticky top-0 z-40 border-b border-line/70 bg-cream/85 backdrop-blur">
-        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 sm:px-8">
+        <div className="mx-auto flex max-w-[1120px] items-center gap-x-6 px-5 py-4 sm:px-8">
           <a href="#home" className="text-sm font-extrabold uppercase tracking-wide text-ink">
             Nabinur Islam Roni
           </a>
-          <nav className="order-3 flex w-full items-center gap-5 text-sm font-medium text-muted sm:order-2 sm:w-auto sm:flex-1 sm:justify-center">
+          <nav className="hidden flex-1 items-center justify-center gap-6 text-sm font-medium text-muted sm:flex">
             {NAV_LINKS.map((link) => (
               <a key={link.label} href={link.href} className="hover:text-ink">
                 {link.label}
               </a>
             ))}
           </nav>
-          <a
-            href={personalInfo.github}
-            target="_blank"
-            rel="noreferrer"
-            className="order-2 ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:underline sm:order-3 sm:ml-0"
-          >
-            <Github className="h-[18px] w-[18px]" /> GitHub
-          </a>
+          <div className="ml-auto flex items-center gap-1.5 sm:ml-0">
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full px-2 py-2 text-sm font-semibold text-ink hover:underline"
+            >
+              <Github className="h-[18px] w-[18px]" />
+              <span className="hidden min-[420px]:inline">GitHub</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              className="relative flex h-10 w-10 items-center justify-center rounded-full text-ink transition hover:bg-ink/5 sm:hidden"
+            >
+              <span
+                className={`absolute h-[2px] w-5 rounded-full bg-current transition-all duration-300 ${
+                  menuOpen ? 'rotate-45' : '-translate-y-[6px]'
+                }`}
+              />
+              <span
+                className={`absolute h-[2px] w-5 rounded-full bg-current transition-all duration-300 ${
+                  menuOpen ? 'scale-x-0 opacity-0' : 'scale-x-100 opacity-100'
+                }`}
+              />
+              <span
+                className={`absolute h-[2px] w-5 rounded-full bg-current transition-all duration-300 ${
+                  menuOpen ? '-rotate-45' : 'translate-y-[6px]'
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+        {/* mobile menu panel */}
+        <div
+          className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out sm:hidden ${
+            menuOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
+          }`}
+        >
+          <nav className="border-t border-line/70 px-5 py-1.5">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="block border-b border-line/50 py-3.5 text-base font-medium text-ink last:border-b-0"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
         </div>
       </header>
 

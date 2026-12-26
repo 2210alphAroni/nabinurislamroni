@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nabinur-roni-portfolio-v2';
+const CACHE_NAME = 'nabinur-roni-portfolio-v3';
 const ASSETS = [
   '/',
   '/index.html',

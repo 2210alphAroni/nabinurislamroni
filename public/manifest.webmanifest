@@ -20,9 +20,9 @@
     }
   ],
   "start_url": "/",
-  "background_color": "#090d16",
-  "theme_color": "#0ea5e9",
+  "background_color": "#faf9f6",
+  "theme_color": "#faf9f6",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "description": "Next-Generation 3D Interactive Portfolio & CV for MD. Nabinur Islam Roni, Full-Stack Developer & Computer Operator"
+  "description": "Portfolio of MD. Nabinur Islam Roni - Computer Operator & Full-Stack Software Developer"
 }

@@ -1,6 +1,6 @@
 {
-  "name": "Nabinur Roni - NextGen 3D Portfolio",
-  "description": "Next-Generation 3D Interactive Software Developer Portfolio & Interactive Resume for MD. Nabinur Islam Roni",
+  "name": "Nabinur Roni - Portfolio",
+  "description": "Minimalist portfolio of MD. Nabinur Islam Roni, Computer Operator & Full-Stack Software Developer",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

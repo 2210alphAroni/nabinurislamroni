@@ -42,3 +42,91 @@ details.project-details > summary .chev {
 details.project-details[open] > summary .chev {
   transform: rotate(180deg);
 }
+
+/* ------------------------- motion: 3D / reveal ------------------------- */
+
+/* CSS 3D tilt (hero photo, project cards) */
+.tilt-wrap {
+  perspective: 900px;
+}
+.tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Gentle float for the hero photo */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+.floaty {
+  animation: floaty 5.5s ease-in-out infinite;
+}
+
+/* Hero entrance (staggered via inline animation-delay) */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero-in {
+  animation: hero-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal (IntersectionObserver adds .is-visible once) */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Front-project info panel swap under the 3D ring */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.panel-in {
+  animation: panel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Reduced motion: no tilt/float/reveal/entrance motion, instant scrolling */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .floaty,
+  .hero-in,
+  .panel-in {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tilt {
+    transform: none !important;
+  }
+}

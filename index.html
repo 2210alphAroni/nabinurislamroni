@@ -15,15 +15,40 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
 </head>
 
 <body class="bg-[#faf9f6] text-[#161613] antialiased min-h-screen overflow-x-hidden">
   <div id="root"></div>
+  <!-- Last-resort fallback: only if the app shell genuinely cannot load
+       (e.g. cache incomplete). Normal offline use never sees this. -->
+  <div id="no-internet-fallback"
+    style="display:none;position:fixed;inset:0;z-index:200;background:#faf9f6;color:#161613;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px">
+    <img src="/profile.jpg" alt="MD. Nabinur Islam Roni"
+      style="width:80px;height:80px;border-radius:9999px;object-fit:cover;object-position:top;box-shadow:0 8px 24px rgba(0,0,0,.12)" />
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5f5f58" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" style="margin-top:24px" aria-hidden="true">
+      <line x1="2" y1="2" x2="22" y2="22" />
+      <path d="M8.5 16.5a5 5 0 0 1 7 0" />
+      <path d="M2 8.82a15 15 0 0 1 4.17-2.65" />
+      <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76" />
+      <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68" />
+      <path d="M5 13a10 10 0 0 1 5.24-2.76" />
+      <line x1="12" y1="20" x2="12.01" y2="20" />
+    </svg>
+    <h1 style="margin:16px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em">No internet</h1>
+    <p style="margin:6px 0 0;font-size:14px;color:#5f5f58">Check your connection and try again.</p>
+    <button onclick="location.reload()"
+      style="margin-top:24px;border:0;cursor:pointer;background:#161613;color:#faf9f6;font-size:14px;font-weight:600;padding:12px 28px;border-radius:9999px">Retry</button>
+  </div>
+  <script>
+    // If the React app has not booted after 8s, the shell could not load.
+    setTimeout(function () {
+      if (!window.__appBooted) {
+        var el = document.getElementById('no-internet-fallback');
+        if (el) el.style.display = 'flex';
+      }
+    }, 8000);
+  </script>
   <script type="module" src="/src/main.tsx"></script>
   <script>
     if ('serviceWorker' in navigator) {

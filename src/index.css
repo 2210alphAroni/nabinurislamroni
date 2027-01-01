@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Self-hosted Inter (variable) so the site renders identically offline */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-var.woff2") format("woff2");
+}
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --color-cream: #faf9f6;
@@ -111,6 +120,20 @@ details.project-details[open] > summary .chev {
   animation: panel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Splash screen photo: gentle pulse while loading */
+@keyframes splash-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+.splash-photo {
+  animation: splash-pulse 1.8s ease-in-out infinite;
+}
+
 /* Reduced motion: no tilt/float/reveal/entrance motion, instant scrolling */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -118,7 +141,8 @@ details.project-details[open] > summary .chev {
   }
   .floaty,
   .hero-in,
-  .panel-in {
+  .panel-in,
+  .splash-photo {
     animation: none;
   }
   .reveal {

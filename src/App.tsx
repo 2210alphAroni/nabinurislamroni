@@ -790,7 +790,7 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted">
-          <p>© 2026 {personalInfo.name}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {personalInfo.name}. All rights reserved.</p>
           <nav className="flex items-center gap-5 font-medium">
             {NAV_LINKS.map((link) => (
               <a key={link.label} href={link.href} className="inline-flex min-h-10 items-center hover:text-ink">
@@ -814,8 +814,91 @@ const Footer: React.FC = () => {
 
 /* ----------------------------------- app ----------------------------------- */
 
+/* ------------------------------ splash screen ----------------------------- */
+/* Round photo + filling bar, then the site opens. Works identically online
+   and offline (full site is cached by the service worker); never blocks. */
+
+function SplashScreen({ onDone }: { onDone: () => void }) {
+  const [progress, setProgress] = useState(0);
+  const [fading, setFading] = useState(false);
+  const doneRef = useRef(false);
+  const reduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const finish = useCallback(() => {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    setProgress(100);
+    setTimeout(() => setFading(true), reduced ? 60 : 280);
+    setTimeout(onDone, reduced ? 180 : 720);
+  }, [onDone, reduced]);
+
+  useEffect(() => {
+    const started = Date.now();
+    const duration = reduced ? 250 : 1400;
+    const tick = setInterval(() => {
+      const t = Math.min((Date.now() - started) / duration, 1);
+      // ease-out fill
+      setProgress(Math.round((1 - Math.pow(1 - t, 2)) * 100));
+      if (t >= 1) {
+        clearInterval(tick);
+        finish();
+      }
+    }, 40);
+    // Hard cap: never trap the user behind the splash.
+    const hardCap = setTimeout(finish, 3000);
+    return () => {
+      clearInterval(tick);
+      clearTimeout(hardCap);
+    };
+  }, [finish, reduced]);
+
+  return (
+    <div
+      role="status"
+      aria-label="Loading portfolio"
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-cream px-6 text-center transition-opacity duration-500 ${
+        fading ? 'pointer-events-none opacity-0' : 'opacity-100'
+      }`}
+    >
+      <img
+        src="/profile.jpg"
+        alt={personalInfo.name}
+        className="splash-photo h-24 w-24 rounded-full object-cover object-top shadow-lg ring-2 ring-line"
+      />
+      <p className="mt-5 text-base font-bold tracking-tight text-ink">{personalInfo.name}</p>
+      <p className="mt-0.5 text-xs font-medium uppercase tracking-widest text-muted">
+        My Portfolio
+      </p>
+      <div className="mt-6 h-1.5 w-52 overflow-hidden rounded-full bg-line">
+        <div
+          className="h-full rounded-full bg-ink transition-[width] duration-100 ease-out"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
+      <p className="mt-2.5 text-xs font-medium tabular-nums text-muted">{progress}%</p>
+    </div>
+  );
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [splashVisible, setSplashVisible] = useState(true);
+
+  useEffect(() => {
+    // Tell the index.html watchdog the shell loaded (hides last-resort fallback).
+    (window as unknown as { __appBooted?: boolean }).__appBooted = true;
+    const el = document.getElementById('no-internet-fallback');
+    if (el) el.style.display = 'none';
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = splashVisible ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [splashVisible]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -834,6 +917,7 @@ export default function App() {
 
   return (
     <div id="home" className="min-h-screen overflow-x-clip bg-cream font-sans text-ink">
+      {splashVisible && <SplashScreen onDone={() => setSplashVisible(false)} />}
       {/* ------------------------------- nav ------------------------------- */}
       <header className="sticky top-0 z-40 border-b border-line/70 bg-cream/85 backdrop-blur">
         <div className="mx-auto flex max-w-[1120px] items-center gap-x-6 px-5 py-3.5 sm:px-8">

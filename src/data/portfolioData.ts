@@ -103,44 +103,55 @@ export const skillCategories: SkillCategory[] = [
 
 export const experiences: Experience[] = [
   {
-    id: "rater-pathsala",
-    role: "Assistant Teacher",
-    company: "Rater Pathsala",
-    location: "Barati, Nardana, Mirzapur, Tangail",
-    period: "10 October 2026 - Present",
+    id: "skytech",
+    role: "Project Manager",
+    company: "Skytech Limited",
+    location: "Dhaka, Bangladesh",
+    period: "August 2025 – October 2026",
     type: "Job",
     points: [
-      "Teaching ICT and Physics classes.",
-      "Assisting students with classwork and understanding of ICT and Physics topics."
+      "Project Manager (7 months).",
+      "Senior Backend Developer (3 months).",
+      "Junior Backend Developer (4 months)."
     ],
-    techStack: ["ICT", "Physics"]
+    techStack: []
   },
   {
     id: "wtsolvers",
-    role: "Jr. Backend Developer",
+    role: "Junior Backend Developer",
     company: "WTSolvers",
     location: "Dhaka, Bangladesh",
-    period: "April 2026 – August 2026",
+    period: "April 2025 – August 2025",
     type: "Job",
     points: [
-      "Developing and maintaining server-side logic and database management systems.",
-      "Supporting server configuration and optimization tasks under senior supervision.",
-      "Applying Clean Code and efficiency standards as per WTSolvers engineering guidelines."
+      "Developed and maintained server-side logic and database management systems.",
+      "Supported server configuration and optimization under senior supervision.",
+      "Applied clean code and efficiency standards from WTSolvers engineering guidelines."
     ],
     techStack: ["Python", "Django", "PostgreSQL", "Linux VPS", "REST API", "Clean Code"]
   },
   {
     id: "techstdio",
     role: "Intern / Trainee Software Engineer",
-    company: "TechStdio.LTD",
+    company: "TechStdio Ltd.",
     location: "Dhaka, Bangladesh",
-    period: "September 2025 – February 2026",
+    period: "September 2024 – February 2025",
     type: "Internship",
     points: [
-      "Built production-grade enterprise software solutions using AngularJS, .NET Web API, SQL Server & Bootstrap 5.",
-      "Developed full-stack features for managing client bookings, service inquiries, and administrative workflows.",
+      "Built projects using AngularJS, .NET Web API, SQL Server and Bootstrap 5.",
+      "Developed full-stack features for client bookings, service inquiries and admin workflows."
     ],
     techStack: ["AngularJS", ".NET Web API", "SQL Server", "Dapper", "Bootstrap 5"]
+  },
+  {
+    id: "crazy-crack",
+    role: "Software Tester",
+    company: "Crazy Crack Software Company",
+    location: "",
+    period: "December 2023 – June 2024",
+    type: "Job",
+    points: [],
+    techStack: []
   }
 ];
 
@@ -517,6 +528,7 @@ export const referenceInfo: Reference = {
 };
 
 export const languages = [
-  { name: "Bangla", level: "Native Proficiency", detail: "Fluent in Reading, Writing, and Speaking" },
-  { name: "English", level: "Professional Working Proficiency", detail: "Fluent in Reading, Writing, and Speaking" }
+  { name: "Bangla", level: "Native", detail: "Fluent in Reading, Writing, and Speaking" },
+  { name: "English", level: "Fluent", detail: "Fluent in Reading, Writing, and Speaking" },
+  { name: "Hindi/Urdu", level: "Intermediate", detail: "" }
 ];

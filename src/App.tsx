@@ -1175,7 +1175,7 @@ export default function App() {
                     <li key={lang.name}>
                       <p className="text-[15px] font-semibold text-ink">{lang.name}</p>
                       <p className="mt-0.5 text-sm text-muted">{lang.level}</p>
-                      <p className="text-[13px] text-faint">{lang.detail}</p>
+                      {lang.detail && <p className="text-[13px] text-faint">{lang.detail}</p>}
                     </li>
                   ))}
                 </ul>
@@ -1232,18 +1232,23 @@ export default function App() {
                     {exp.company} · {exp.type}
                   </p>
                   <p className="text-[13px] text-faint">
-                    {exp.period} · {exp.location}
+                    {exp.period}
+                    {exp.location ? ` · ${exp.location}` : ''}
                   </p>
-                  <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] leading-relaxed text-muted">
-                    {exp.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {exp.techStack.map((tech) => (
-                      <TagPill key={tech}>{tech}</TagPill>
-                    ))}
-                  </div>
+                  {exp.points.length > 0 && (
+                    <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] leading-relaxed text-muted">
+                      {exp.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {exp.techStack.length > 0 && (
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {exp.techStack.map((tech) => (
+                        <TagPill key={tech}>{tech}</TagPill>
+                      ))}
+                    </div>
+                  )}
                 </li>
               ))}
             </ol>

@@ -198,7 +198,6 @@ export const projectsData: Project[] = [
     category: "Full-Stack",
     status: "Live",
     liveUrl: "https://agamistack.vercel.app",
-    codeUrl: "https://github.com/2210alphAroni/AgamiStack-Software-Solutions",
     featured: true,
     imageBg: "from-teal-500 via-cyan-700 to-slate-900",
     imageUrl: "/projects/agamistack.webp",

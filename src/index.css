@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
-/* Self-hosted Inter (variable) so the site renders identically offline */
+/* Self-hosted Manrope variable font: one typeface, identical offline. */
 @font-face {
-  font-family: "Inter";
+  font-family: "Manrope";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/inter-var.woff2") format("woff2");
+  src: url("/fonts/manrope-var.woff2") format("woff2");
 }
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --color-cream: #faf9f6;
   --color-paper: #ffffff;
   --color-ink: #161613;
@@ -20,9 +20,11 @@
   --color-chip: #f3f1ea;
 }
 
-html {
-  scroll-behavior: smooth;
+:root {
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+html { scroll-behavior: smooth; }
 
 body {
   background-color: var(--color-cream);
@@ -32,125 +34,107 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-::selection {
-  background: #161613;
-  color: #faf9f6;
+::selection { background: #161613; color: #faf9f6; }
+
+/* Named text styles. Sizes use Tailwind scale steps only. */
+.heading-2 { font-size: 3rem; line-height: 1; font-weight: 600; text-wrap: balance; }
+.heading-3 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; text-wrap: balance; }
+.heading-4 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; text-wrap: balance; }
+.heading-5 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; text-wrap: balance; }
+.heading-6 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; text-wrap: balance; }
+.title-1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; text-wrap: balance; }
+.title-2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; text-wrap: balance; }
+.title-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; text-wrap: balance; }
+.title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; text-wrap: balance; }
+.title-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; text-wrap: balance; }
+.body-2 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; text-wrap: pretty; }
+.body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; text-wrap: pretty; }
+.body-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; text-wrap: pretty; }
+.body-5 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; text-wrap: pretty; }
+.body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; text-wrap: pretty; }
+.button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.button-sm { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+.caption-1 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; text-wrap: pretty; }
+.caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+.caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+.caption-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 400; text-wrap: pretty; }
+
+@media (min-width: 640px) {
+  .sm-heading-2 { font-size: 3rem; line-height: 1; font-weight: 600; text-wrap: balance; }
+  .sm-heading-3 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; text-wrap: balance; }
+  .sm-body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; text-wrap: pretty; }
 }
 
-/* Project card "Details" expander */
-details.project-details > summary {
-  list-style: none;
-  cursor: pointer;
+a, button, input, textarea, summary {
+  transition-property: transform, opacity, background-color, border-color, color, box-shadow;
+  transition-duration: 300ms;
+  transition-timing-function: var(--ease-premium);
 }
-details.project-details > summary::-webkit-details-marker {
-  display: none;
+a:active, button:active { transform: translateY(1px); }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+
+.skip-link {
+  position: fixed; left: 16px; top: 16px; z-index: 120;
+  transform: translateY(-200%); border-radius: 9999px;
+  background: var(--color-ink); color: var(--color-cream); padding: 8px 16px;
 }
-details.project-details > summary .chev {
-  transition: transform 0.2s ease;
-}
-details.project-details[open] > summary .chev {
-  transform: rotate(180deg);
+.skip-link:focus { transform: translateY(0); }
+
+.hero-heading {
+  background-image: linear-gradient(to right, #000000, #666666);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
-/* ------------------------- motion: 3D / reveal ------------------------- */
+details.project-details > summary { list-style: none; cursor: pointer; }
+details.project-details > summary::-webkit-details-marker { display: none; }
+details.project-details > summary .chev { transition: transform 300ms var(--ease-premium); }
+details.project-details[open] > summary .chev { transform: rotate(180deg); }
 
-/* CSS 3D tilt (hero photo, project cards) */
-.tilt-wrap {
-  perspective: 900px;
-}
-.tilt {
-  transform-style: preserve-3d;
-  will-change: transform;
-}
+.tilt-wrap { perspective: 900px; }
+.tilt { transform-style: preserve-3d; will-change: transform; }
 
-/* Gentle float for the hero photo */
-@keyframes floaty {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
-}
-.floaty {
-  animation: floaty 5.5s ease-in-out infinite;
-}
+@keyframes floaty { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+.floaty { animation: floaty 2.75s var(--ease-premium) infinite alternate; }
 
-/* Hero entrance (staggered via inline animation-delay) */
 @keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.hero-in {
-  animation: hero-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+.hero-in { animation: hero-in 700ms var(--ease-premium) both; }
 
-/* Scroll reveal (IntersectionObserver adds .is-visible once) */
 .reveal {
-  opacity: 0;
-  transform: translateY(26px);
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 700ms var(--ease-premium), transform 700ms var(--ease-premium);
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-/* Front-project info panel swap under the 3D ring */
 @keyframes panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.panel-in {
-  animation: panel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+.panel-in { animation: panel-in 500ms var(--ease-premium) both; }
 
-/* Splash screen photo: gentle pulse while loading */
-@keyframes splash-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
+@keyframes menu-link-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.splash-photo {
-  animation: splash-pulse 1.8s ease-in-out infinite;
-}
+.menu-link-in { animation: menu-link-in 500ms var(--ease-premium) both; }
 
-/* Reduced motion: no tilt/float/reveal/entrance motion, instant scrolling */
+.tagline-word { opacity: 0.3; transition: opacity 500ms var(--ease-premium), color 500ms var(--ease-premium); }
+.tagline-word.is-active { opacity: 1; }
+
+@keyframes splash-pulse { from { transform: scale(1); } to { transform: scale(1.04); } }
+.splash-photo { animation: splash-pulse 900ms var(--ease-premium) infinite alternate; }
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-  .floaty,
-  .hero-in,
-  .panel-in,
-  .splash-photo {
-    animation: none;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .tilt {
-    transform: none !important;
-  }
+  .floaty, .hero-in, .panel-in, .menu-link-in, .splash-photo { animation: none; }
+  .reveal, .tagline-word { opacity: 1; transform: none; transition: none; }
+  .tilt { transform: none !important; }
 }

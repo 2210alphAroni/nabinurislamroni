@@ -72,7 +72,7 @@ function usePrefersReducedMotion(): boolean {
 
 const SectionHeading: React.FC<{ children: React.ReactNode; id?: string }> = ({ children, id }) => {
   return (
-    <h2 id={id} className="scroll-mt-28 text-[22px] font-bold tracking-tight text-ink">
+    <h2 id={id} className="heading-6 scroll-mt-32 tracking-tight text-ink">
       {children}
     </h2>
   );
@@ -80,7 +80,7 @@ const SectionHeading: React.FC<{ children: React.ReactNode; id?: string }> = ({ 
 
 const TagPill: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
-    <span className="inline-flex items-center rounded-full bg-chip px-2.5 py-1 text-[11px] font-medium text-muted">
+    <span className="caption-4 inline-flex items-center rounded-full bg-chip px-3 py-1 text-muted">
       {children}
     </span>
   );
@@ -92,7 +92,8 @@ const Reveal: React.FC<{
   className?: string;
   delay?: number;
   id?: string;
-}> = ({ children, className = '', delay = 0, id }) => {
+  dataNavSection?: string;
+}> = ({ children, className = '', delay = 0, id, dataNavSection }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -119,6 +120,7 @@ const Reveal: React.FC<{
     <div
       ref={ref}
       id={id}
+      data-nav-section={dataNavSection}
       className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
@@ -147,7 +149,7 @@ const Tilt: React.FC<{
     const rect = el.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    el.style.transition = 'transform 0.15s ease-out';
+    el.style.transition = 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)';
     el.style.transform = `rotateX(${(-py * maxDeg).toFixed(2)}deg) rotateY(${(px * maxDeg).toFixed(2)}deg)${
       lift ? ' translateY(-4px) scale(1.01)' : ''
     }`;
@@ -156,7 +158,7 @@ const Tilt: React.FC<{
   const handleLeave = () => {
     const el = innerRef.current;
     if (!el) return;
-    el.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+    el.style.transition = 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)';
     el.style.transform = 'rotateX(0deg) rotateY(0deg)';
   };
 
@@ -184,9 +186,9 @@ interface RingMetrics {
 function ringMetrics(stageW: number): RingMetrics {
   // Radius keeps card planes from intersecting (chord >= card width),
   // perspective keeps the front card ~1.3x its layout size.
-  if (stageW >= 1024) return { cardW: 260, cardH: 226, radius: 590, perspective: 2550, stageH: 348 };
-  if (stageW >= 640) return { cardW: 220, cardH: 204, radius: 495, perspective: 2145, stageH: 308 };
-  return { cardW: 152, cardH: 160, radius: 342, perspective: 1480, stageH: 252 };
+  if (stageW >= 1024) return { cardW: 260, cardH: 226, radius: 640, perspective: 2765, stageH: 348 };
+  if (stageW >= 640) return { cardW: 220, cardH: 204, radius: 540, perspective: 2335, stageH: 308 };
+  return { cardW: 152, cardH: 160, radius: 375, perspective: 1620, stageH: 252 };
 }
 
 const RingCard: React.FC<{
@@ -220,7 +222,10 @@ const RingCard: React.FC<{
         <img
           src={project.imageUrl}
           alt={`${project.title} screenshot`}
+          width={640}
+          height={360}
           loading="lazy"
+          decoding="async"
           draggable={false}
           className="h-full w-full select-none object-cover object-top"
         />
@@ -229,21 +234,21 @@ const RingCard: React.FC<{
           className={`flex h-full w-full flex-col items-center justify-center gap-1 bg-gradient-to-br ${project.imageBg} px-4 text-center`}
           aria-label={`${project.title} — private project, no public screenshot`}
         >
-          <span className="text-lg font-extrabold tracking-tight text-white">{project.title}</span>
-          <span className="text-[11px] font-medium text-white/80">{project.tagline}</span>
+          <span className="heading-6 tracking-tight text-white">{project.title}</span>
+          <span className="caption-4 text-white/80">{project.tagline}</span>
         </div>
       )}
-      <span className="absolute right-2.5 top-2.5 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-ink shadow-sm">
+      <span className="caption-3 absolute right-2 top-2 rounded-full bg-white/90 px-2 py-0 uppercase tracking-wide text-ink shadow-sm">
         {project.status}
       </span>
     </div>
     <div className="px-4 py-3">
-      <h3 className="truncate text-sm font-bold uppercase tracking-wide text-ink">{project.title}</h3>
-      <p className="mt-0.5 truncate text-xs font-medium text-faint">{project.tagline}</p>
+      <h3 className="body-4 truncate uppercase tracking-wide text-ink">{project.title}</h3>
+      <p className="caption-4 mt-1 truncate text-faint">{project.tagline}</p>
     </div>
     {/* dim overlay for side cards (keeps the card itself at opacity 1 for clean 3D sorting) */}
     <div
-      className="pointer-events-none absolute inset-0 bg-cream transition-opacity duration-200"
+      className="pointer-events-none absolute inset-0 bg-cream transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
       style={{ opacity: dim }}
       aria-hidden="true"
     />
@@ -397,7 +402,7 @@ const ProjectsCarousel: React.FC = () => {
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
         <SectionHeading id="projects">Featured projects</SectionHeading>
-        <span className="text-sm text-faint">{total} projects</span>
+        <span className="caption-2 text-faint">{total} projects</span>
         <div className="ml-auto flex items-center gap-2">
           <button
             type="button"
@@ -406,7 +411,7 @@ const ProjectsCarousel: React.FC = () => {
               pauseTemporarily();
             }}
             aria-label="Previous project"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition hover:border-ink/40 hover:bg-chip"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-ink/40 hover:bg-chip hover:shadow-[0_12px_24px_-16px_rgba(22,22,19,0.45)]"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
@@ -417,7 +422,7 @@ const ProjectsCarousel: React.FC = () => {
               pauseTemporarily();
             }}
             aria-label="Next project"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition hover:border-ink/40 hover:bg-chip"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-ink/40 hover:bg-chip hover:shadow-[0_12px_24px_-16px_rgba(22,22,19,0.45)]"
           >
             <ArrowRight className="h-5 w-5" />
           </button>
@@ -446,7 +451,7 @@ const ProjectsCarousel: React.FC = () => {
           style={{
             transform: `rotateY(${angle}deg)`,
             transition:
-              animate && !reducedMotion ? 'transform 0.85s cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
+              animate && !reducedMotion ? 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
           }}
         >
           {projectsData.map((project, i) => {
@@ -472,27 +477,27 @@ const ProjectsCarousel: React.FC = () => {
         </div>
         </div>
       </div>
-      <p className="mt-1 text-center text-xs font-medium text-faint">Drag to rotate · tap a card to bring it front</p>
+      <p className="caption-4 mt-2 text-center text-faint">Drag to rotate · tap a card to bring it front</p>
 
       {/* front project info panel */}
       <div className="mx-auto mt-6 max-w-2xl text-center">
         <div key={front.id} className="panel-in">
-          <p className="text-xs font-semibold uppercase tracking-widest text-faint">
+          <p className="caption-3 uppercase tracking-widest text-faint">
             {front.category} · {front.status}
           </p>
-          <h3 className="mt-1.5 text-xl font-extrabold uppercase tracking-wide text-ink">{front.title}</h3>
-          <p className="mt-0.5 text-sm font-medium text-faint">{front.tagline}</p>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted">{front.description}</p>
-          <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+          <h3 className="heading-6 mt-2 uppercase tracking-wide text-ink">{front.title}</h3>
+          <p className="title-4 mt-1 text-faint">{front.tagline}</p>
+          <p className="body-6 mx-auto mt-3 max-w-xl text-muted">{front.description}</p>
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
             {front.stack.map((tech) => (
               <TagPill key={tech}>{tech}</TagPill>
             ))}
           </div>
           <details className="project-details mt-2 text-left">
-            <summary className="flex min-h-10 items-center justify-center gap-1 text-[13px] font-semibold text-ink hover:underline">
+            <summary className="button-sm flex min-h-10 items-center justify-center gap-2 text-ink hover:underline">
               Details <ChevronDownIcon className="chev h-3.5 w-3.5" />
             </summary>
-            <div className="mx-auto mt-2 max-w-xl space-y-2.5 text-[13px] leading-relaxed text-muted">
+            <div className="caption-5 mx-auto mt-2 max-w-xl space-y-2 text-muted">
               <p>{front.fullDescription}</p>
               <ul className="list-disc space-y-1 pl-4">
                 {front.keyFeatures.map((feature) => (
@@ -501,18 +506,18 @@ const ProjectsCarousel: React.FC = () => {
               </ul>
             </div>
           </details>
-          <div className="mt-2 flex items-center justify-center gap-5">
+          <div className="mt-2 flex items-center justify-center gap-6">
             {primaryUrl ? (
               <a
                 href={primaryUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-black"
+                className="button-sm inline-flex min-h-11 items-center gap-2 rounded-lg bg-ink px-3 py-2 text-white transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-black"
               >
                 View Project <ArrowUpRightIcon className="h-3.5 w-3.5" />
               </a>
             ) : (
-              <span className="inline-flex min-h-11 items-center rounded-lg border border-line bg-paper px-5 py-2.5 text-sm font-medium text-faint">
+              <span className="button-sm inline-flex min-h-11 items-center rounded-lg border border-line bg-paper px-3 py-2 text-faint">
                 Private project
               </span>
             )}
@@ -521,7 +526,7 @@ const ProjectsCarousel: React.FC = () => {
                 href={front.codeUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-ink hover:underline"
+                className="button-sm inline-flex min-h-11 items-center gap-2 text-ink hover:underline"
               >
                 Code <ArrowUpRightIcon className="h-3.5 w-3.5" />
               </a>
@@ -530,13 +535,13 @@ const ProjectsCarousel: React.FC = () => {
         </div>
 
         <div className="mt-6 flex items-center gap-4">
-          <span className="shrink-0 text-sm font-semibold tabular-nums text-ink" aria-live="polite">
+          <span className="body-4 shrink-0 tabular-nums text-ink" aria-live="polite">
             {String(frontIndex + 1).padStart(2, '0')} / {total}
           </span>
           <div className="h-1 flex-1 overflow-hidden rounded-full bg-chip" aria-hidden="true">
             <div
-              className="h-full rounded-full bg-ink transition-all duration-500"
-              style={{ width: `${((frontIndex + 1) / total) * 100}%` }}
+              className="h-full w-full origin-left rounded-full bg-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ transform: `scaleX(${(frontIndex + 1) / total})` }}
             />
           </div>
           <div className="hidden shrink-0 items-center sm:flex">
@@ -553,8 +558,8 @@ const ProjectsCarousel: React.FC = () => {
                 className="flex h-10 w-6 items-center justify-center"
               >
                 <span
-                  className={`block h-2 rounded-full transition-all duration-300 ${
-                    i === frontIndex ? 'w-6 bg-ink' : 'w-2 bg-line hover:bg-faint'
+                  className={`block h-2 w-6 origin-center rounded-full transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    i === frontIndex ? 'scale-x-100 bg-ink' : 'scale-x-[0.333] bg-line hover:bg-faint'
                   }`}
                 />
               </button>
@@ -566,6 +571,76 @@ const ProjectsCarousel: React.FC = () => {
   );
 };
 
+
+/* ----------------------------- tagline reveal ----------------------------- */
+
+const TAGLINE =
+  'Backend systems, databases and server configuration, built carefully and maintained reliably for real users.';
+
+const TaglineReveal: React.FC = () => {
+  const ref = useRef<HTMLElement>(null);
+  const reducedMotion = usePrefersReducedMotion();
+  const words = TAGLINE.split(' ');
+  const [activeCount, setActiveCount] = useState(reducedMotion ? words.length : 0);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setActiveCount(words.length);
+      return;
+    }
+    const el = ref.current;
+    if (!el) return;
+    let raf = 0;
+    let listening = false;
+    const update = () => {
+      raf = 0;
+      const rect = el.getBoundingClientRect();
+      const start = window.innerHeight * 0.88;
+      const end = window.innerHeight * 0.34;
+      const progress = Math.min(1, Math.max(0, (start - rect.top) / Math.max(start - end, 1)));
+      setActiveCount(Math.ceil(progress * words.length));
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        const near = entries.some((entry) => entry.isIntersecting);
+        if (near && !listening) {
+          listening = true;
+          window.addEventListener('scroll', onScroll, { passive: true });
+          update();
+        } else if (!near && listening) {
+          listening = false;
+          window.removeEventListener('scroll', onScroll);
+          update();
+        }
+      },
+      { rootMargin: '25% 0px 25% 0px' },
+    );
+    io.observe(el);
+    update();
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, [reducedMotion, words.length]);
+
+  return (
+    <section ref={ref} aria-label="What Roni builds" className="py-16 sm:py-20">
+      <p className="heading-4 sm-heading-3 max-w-[680px] tracking-tight text-ink">
+        {words.map((word, i) => (
+          <React.Fragment key={`${word}-${i}`}>
+            <span className={`tagline-word ${i < activeCount ? 'is-active' : ''}`}>{word}</span>
+            {i < words.length - 1 ? ' ' : ''}
+          </React.Fragment>
+        ))}
+      </p>
+    </section>
+  );
+};
+
 /* ------------------------------- back to top ------------------------------- */
 
 const BackToTop: React.FC = () => {
@@ -573,10 +648,20 @@ const BackToTop: React.FC = () => {
   const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 400);
-    onScroll();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      setVisible(window.scrollY > 400);
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
@@ -584,12 +669,12 @@ const BackToTop: React.FC = () => {
       type="button"
       aria-label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })}
-      className={`fixed z-50 flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white shadow-[0_10px_28px_-8px_rgba(22,22,19,0.55)] transition-all duration-300 hover:bg-black ${
+      className={`fixed z-50 flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white shadow-[0_10px_28px_-8px_rgba(22,22,19,0.55)] transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-black ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
       style={{
-        bottom: 'calc(1.25rem + env(safe-area-inset-bottom))',
-        right: 'calc(1.25rem + env(safe-area-inset-right))',
+        bottom: 'calc(1rem + env(safe-area-inset-bottom))',
+        right: 'calc(1rem + env(safe-area-inset-right))',
       }}
     >
       <ArrowUp className="h-5 w-5" />
@@ -603,6 +688,7 @@ const Footer: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
 
   const waNumber = personalInfo.phone.replace(/\D/g, '');
   const composed = [
@@ -618,29 +704,56 @@ const Footer: React.FC = () => {
   )}&body=${encodeURIComponent(composed)}`;
 
   const inputClass =
-    'w-full rounded-lg border border-line bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition focus:border-ink/40 focus:ring-2 focus:ring-ink/10';
+    'body-6 w-full rounded-lg border border-line bg-cream px-4 py-2 text-ink placeholder:text-faint outline-none transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:border-ink/40 focus:ring-2 focus:ring-ink/10 aria-[invalid=true]:border-red-700/60';
+
+  const validate = () => {
+    const next: { name?: string; email?: string; message?: string } = {};
+    if (!name.trim()) next.name = 'Please write your name.';
+    if (!email.trim()) next.email = 'Please write your email.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+      next.email = 'Please write a valid email address.';
+    if (!message.trim()) next.message = 'Please write a short message.';
+    setErrors(next);
+    return next;
+  };
+
+  const handleSend = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const next = validate();
+    const first = next.name ? 'footer-name' : next.email ? 'footer-email' : next.message ? 'footer-message' : '';
+    if (first) {
+      e.preventDefault();
+      document.getElementById(first)?.focus();
+    }
+  };
+
+  const clearError = (field: 'name' | 'email' | 'message') =>
+    setErrors((current) => ({ ...current, [field]: undefined }));
 
   return (
-    <footer className="border-t border-line bg-paper">
-      <div className="mx-auto max-w-[1120px] px-5 py-14 sm:px-8">
+    <footer data-nav-section="contact" className="border-t border-line bg-paper">
+      <div className="mx-auto max-w-[1120px] px-4 py-12 sm:px-8">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1fr_0.7fr_1.3fr]">
           <Reveal>
             <div className="flex items-center gap-3">
               <img
-                src="/profile.jpg"
+                src="/profile.webp"
                 alt={personalInfo.name}
+                width={480}
+                height={480}
+                loading="lazy"
+                decoding="async"
                 className="h-11 w-11 rounded-full object-cover object-top ring-2 ring-line"
               />
               <div>
-                <p className="text-[15px] font-bold text-ink">{personalInfo.name}</p>
-                <p className="text-[13px] text-muted">{personalInfo.title}</p>
+                <p className="title-4 font-bold text-ink">{personalInfo.name}</p>
+                <p className="caption-5 text-muted">{personalInfo.title}</p>
               </div>
             </div>
-            <ul className="mt-6 space-y-3 text-sm">
+            <ul className="mt-6 space-y-3 body-6">
               <li>
                 <a
                   href={`mailto:${personalInfo.email}`}
-                  className="inline-flex min-h-10 items-center gap-2.5 font-medium text-ink hover:underline"
+                  className="inline-flex min-h-10 items-center gap-2 font-medium text-ink hover:underline"
                 >
                   <Mail className="h-[18px] w-[18px] shrink-0" /> {personalInfo.email}
                 </a>
@@ -648,23 +761,23 @@ const Footer: React.FC = () => {
               <li>
                 <a
                   href={`tel:${personalInfo.phone}`}
-                  className="inline-flex min-h-10 items-center gap-2.5 font-medium text-ink hover:underline"
+                  className="inline-flex min-h-10 items-center gap-2 font-medium text-ink hover:underline"
                 >
                   <Phone className="h-[18px] w-[18px] shrink-0" /> {PHONE_DISPLAY}
                 </a>
               </li>
-              <li className="flex items-start gap-2.5 pt-1.5 text-muted">
+              <li className="flex items-start gap-2 pt-1 text-muted">
                 <MapPin className="mt-0.5 h-[18px] w-[18px] shrink-0 text-ink" />
                 <span>{personalInfo.address}</span>
               </li>
             </ul>
-            <div className="mt-5 flex items-center gap-2">
+            <div className="mt-4 flex items-center gap-2">
               <a
                 href={personalInfo.github}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub profile"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition hover:border-ink/40 hover:bg-chip"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-ink/40 hover:bg-chip"
               >
                 <Github className="h-5 w-5" />
               </a>
@@ -673,7 +786,7 @@ const Footer: React.FC = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn profile"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition hover:border-ink/40 hover:bg-chip"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-ink/40 hover:bg-chip"
               >
                 <Linkedin className="h-5 w-5" />
               </a>
@@ -682,7 +795,7 @@ const Footer: React.FC = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Chat on WhatsApp"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition hover:border-ink/40 hover:bg-chip"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-ink/40 hover:bg-chip"
               >
                 <WhatsAppIcon className="h-5 w-5" />
               </a>
@@ -690,45 +803,45 @@ const Footer: React.FC = () => {
           </Reveal>
 
           <Reveal delay={100}>
-            <h3 className="text-sm font-bold uppercase tracking-wide text-ink">Quick links</h3>
+            <h3 className="body-4 uppercase tracking-wide text-ink">Quick links</h3>
             <nav className="mt-4 flex flex-col items-start">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="inline-flex min-h-11 items-center text-sm font-medium text-muted hover:text-ink hover:underline"
+                  className="inline-flex min-h-11 items-center body-5 text-muted hover:text-ink hover:underline"
                 >
                   {link.label}
                 </a>
               ))}
               <a
                 href="#skills"
-                className="inline-flex min-h-11 items-center text-sm font-medium text-muted hover:text-ink hover:underline"
+                className="inline-flex min-h-11 items-center body-5 text-muted hover:text-ink hover:underline"
               >
                 Skills
               </a>
               <a
                 href="#education"
-                className="inline-flex min-h-11 items-center text-sm font-medium text-muted hover:text-ink hover:underline"
+                className="inline-flex min-h-11 items-center body-5 text-muted hover:text-ink hover:underline"
               >
                 Education
               </a>
             </nav>
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-cream px-3.5 py-1.5 text-[13px] font-medium text-muted">
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-cream px-3 py-1 caption-4 text-muted">
               <span className="h-2 w-2 rounded-full bg-green-500" />
               {personalInfo.availability}
             </p>
           </Reveal>
 
           <Reveal delay={200}>
-            <h3 className="text-sm font-bold uppercase tracking-wide text-ink">Send me a message</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
+            <h3 className="body-4 uppercase tracking-wide text-ink">Send me a message</h3>
+            <p className="mt-2 body-6 text-muted">
               Write your message and send it straight to my WhatsApp or email — no account needed.
             </p>
-            <form className="mt-5 space-y-3.5" onSubmit={(e) => e.preventDefault()}>
-              <div className="grid gap-3.5 sm:grid-cols-2">
+            <form className="mt-4 space-y-3" onSubmit={(e) => e.preventDefault()}>
+              <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="footer-name" className="mb-1.5 block text-[13px] font-semibold text-ink">
+                  <label htmlFor="footer-name" className="mb-1 block caption-3 text-ink">
                     Your name
                   </label>
                   <input
@@ -736,13 +849,18 @@ const Footer: React.FC = () => {
                     type="text"
                     autoComplete="name"
                     placeholder="Your name"
+                    required
+                    aria-required="true"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'footer-name-error' : undefined}
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={(e) => { setName(e.target.value); clearError('name'); }}
                     className={inputClass}
                   />
+                  {errors.name && <p id="footer-name-error" className="caption-4 mt-2 text-red-700">{errors.name}</p>}
                 </div>
                 <div>
-                  <label htmlFor="footer-email" className="mb-1.5 block text-[13px] font-semibold text-ink">
+                  <label htmlFor="footer-email" className="mb-1 block caption-3 text-ink">
                     Your email
                   </label>
                   <input
@@ -750,37 +868,49 @@ const Footer: React.FC = () => {
                     type="email"
                     autoComplete="email"
                     placeholder="you@example.com"
+                    required
+                    aria-required="true"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'footer-email-error' : undefined}
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => { setEmail(e.target.value); clearError('email'); }}
                     className={inputClass}
                   />
+                  {errors.email && <p id="footer-email-error" className="caption-4 mt-2 text-red-700">{errors.email}</p>}
                 </div>
               </div>
               <div>
-                <label htmlFor="footer-message" className="mb-1.5 block text-[13px] font-semibold text-ink">
+                <label htmlFor="footer-message" className="mb-1 block caption-3 text-ink">
                   Message
                 </label>
                 <textarea
                   id="footer-message"
                   rows={4}
                   placeholder="Hi Roni, I would like to talk about…"
+                  required
+                  aria-required="true"
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'footer-message-error' : undefined}
                   value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  onChange={(e) => { setMessage(e.target.value); clearError('message'); }}
                   className={`${inputClass} resize-y`}
                 />
+                {errors.message && <p id="footer-message-error" className="caption-4 mt-2 text-red-700">{errors.message}</p>}
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-[#1faa55] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#178a44]"
+                  onClick={handleSend}
+                  className="button-sm inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-[#1faa55] px-3 py-2 text-white transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-[#178a44]"
                 >
                   <WhatsAppIcon className="h-[18px] w-[18px]" /> Send via WhatsApp
                 </a>
                 <a
                   href={mailHref}
-                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-black"
+                  onClick={handleSend}
+                  className="button-sm inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-ink px-3 py-2 text-white transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-black"
                 >
                   <Mail className="h-[18px] w-[18px]" /> Send via Email
                 </a>
@@ -789,9 +919,9 @@ const Footer: React.FC = () => {
           </Reveal>
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted">
+        <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 body-6 text-muted">
           <p>© {new Date().getFullYear()} {personalInfo.name}. All rights reserved.</p>
-          <nav className="flex items-center gap-5 font-medium">
+          <nav className="flex items-center gap-4 font-medium">
             {NAV_LINKS.map((link) => (
               <a key={link.label} href={link.href} className="inline-flex min-h-10 items-center hover:text-ink">
                 {link.label}
@@ -802,7 +932,7 @@ const Footer: React.FC = () => {
             href={personalInfo.github}
             target="_blank"
             rel="noreferrer"
-            className="ml-auto inline-flex min-h-10 items-center gap-1.5 font-semibold text-ink hover:underline"
+            className="ml-auto inline-flex min-h-10 items-center gap-1 font-semibold text-ink hover:underline"
           >
             <Github className="h-4 w-4" /> GitHub
           </a>
@@ -836,7 +966,7 @@ function SplashScreen({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     const started = Date.now();
-    const duration = reduced ? 250 : 1400;
+    const duration = reduced ? 200 : 1100;
     const tick = setInterval(() => {
       const t = Math.min((Date.now() - started) / duration, 1);
       // ease-out fill
@@ -847,7 +977,7 @@ function SplashScreen({ onDone }: { onDone: () => void }) {
       }
     }, 40);
     // Hard cap: never trap the user behind the splash.
-    const hardCap = setTimeout(finish, 3000);
+    const hardCap = setTimeout(finish, 2500);
     return () => {
       clearInterval(tick);
       clearTimeout(hardCap);
@@ -858,26 +988,30 @@ function SplashScreen({ onDone }: { onDone: () => void }) {
     <div
       role="status"
       aria-label="Loading portfolio"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-cream px-6 text-center transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-cream px-6 text-center transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         fading ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
       <img
-        src="/profile.jpg"
+        src="/profile.webp"
         alt={personalInfo.name}
+        width={480}
+        height={480}
+        fetchPriority="high"
+        decoding="async"
         className="splash-photo h-24 w-24 rounded-full object-cover object-top shadow-lg ring-2 ring-line"
       />
-      <p className="mt-5 text-base font-bold tracking-tight text-ink">{personalInfo.name}</p>
-      <p className="mt-0.5 text-xs font-medium uppercase tracking-widest text-muted">
+      <p className="title-3 mt-6 font-bold tracking-tight text-ink">{personalInfo.name}</p>
+      <p className="caption-4 mt-1 uppercase tracking-widest text-muted">
         My Portfolio
       </p>
       <div className="mt-6 h-1.5 w-52 overflow-hidden rounded-full bg-line">
         <div
-          className="h-full rounded-full bg-ink transition-[width] duration-100 ease-out"
-          style={{ width: `${progress}%` }}
+          className="h-full w-full origin-left rounded-full bg-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{ transform: `scaleX(${progress / 100})` }}
         />
       </div>
-      <p className="mt-2.5 text-xs font-medium tabular-nums text-muted">{progress}%</p>
+      <p className="caption-4 mt-2 tabular-nums text-muted">{progress}%</p>
     </div>
   );
 }
@@ -885,6 +1019,7 @@ function SplashScreen({ onDone }: { onDone: () => void }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [splashVisible, setSplashVisible] = useState(true);
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     // Tell the index.html watchdog the shell loaded (hides last-resort fallback).
@@ -894,11 +1029,28 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = splashVisible ? 'hidden' : '';
+    document.body.style.overflow = splashVisible || menuOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [splashVisible]);
+  }, [splashVisible, menuOpen]);
+
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-section]'));
+    if (!sections.length || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        const id = visible?.target.getAttribute('data-nav-section');
+        if (id) setActiveSection(id);
+      },
+      { rootMargin: '-32% 0px -58% 0px', threshold: [0, 0.1, 0.25] },
+    );
+    sections.forEach((section) => io.observe(section));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -918,29 +1070,46 @@ export default function App() {
   return (
     <div id="home" className="min-h-screen overflow-x-clip bg-cream font-sans text-ink">
       {splashVisible && <SplashScreen onDone={() => setSplashVisible(false)} />}
+      <a href="#main-content" className="skip-link button-sm">
+        Skip to content
+      </a>
       {/* ------------------------------- nav ------------------------------- */}
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-cream/85 backdrop-blur">
-        <div className="mx-auto flex max-w-[1120px] items-center gap-x-6 px-5 py-3.5 sm:px-8">
+      <header className="sticky top-3 z-50 px-3 sm:top-4 sm:px-4">
+        <div className="relative z-50 mx-auto flex w-full max-w-[720px] items-center gap-2 rounded-full border border-line/80 bg-cream/80 py-2 pl-3 pr-2 shadow-[0_16px_40px_-24px_rgba(22,22,19,0.45)] backdrop-blur-xl sm:w-fit sm:max-w-[calc(100vw-32px)] sm:gap-4 sm:pl-3 sm:pr-3">
           <a href="#home" aria-label={`${personalInfo.name} — home`} className="shrink-0 rounded-full">
             <img
-              src="/profile.jpg"
+              src="/profile.webp"
               alt={personalInfo.name}
+              width={480}
+              height={480}
+              fetchPriority="high"
+              decoding="async"
               className="h-10 w-10 rounded-full object-cover object-top ring-2 ring-line"
             />
           </a>
-          <nav className="hidden flex-1 items-center justify-center gap-6 text-sm font-medium text-muted sm:flex">
-            {NAV_LINKS.map((link) => (
-              <a key={link.label} href={link.href} className="inline-flex min-h-10 items-center hover:text-ink">
-                {link.label}
-              </a>
-            ))}
+          <nav aria-label="Primary" className="hidden items-center gap-1 sm:flex">
+            {NAV_LINKS.map((link) => {
+              const active = activeSection === link.href.slice(1);
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`title-4 inline-flex min-h-10 items-center rounded-full px-3 transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-chip hover:text-ink ${
+                    active ? 'bg-chip text-ink' : 'text-muted'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
-          <div className="ml-auto flex items-center gap-1.5 sm:ml-0">
+          <div className="ml-auto flex items-center gap-1 sm:ml-0">
             <a
               href={personalInfo.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-2 py-2 text-sm font-semibold text-ink hover:underline"
+              className="button-sm inline-flex min-h-10 items-center gap-2 rounded-full px-2 py-2 text-ink transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-chip"
             >
               <Github className="h-[18px] w-[18px]" />
               <span className="hidden min-[420px]:inline">GitHub</span>
@@ -950,73 +1119,85 @@ export default function App() {
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
-              className="relative flex h-11 w-11 items-center justify-center rounded-full text-ink transition hover:bg-ink/5 sm:hidden"
+              aria-controls="mobile-menu"
+              className="relative flex h-11 w-11 items-center justify-center rounded-full text-ink transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-ink/5 sm:hidden"
             >
-              <span
-                className={`absolute h-[2px] w-5 rounded-full bg-current transition-all duration-300 ${
-                  menuOpen ? 'rotate-45' : '-translate-y-[6px]'
-                }`}
-              />
-              <span
-                className={`absolute h-[2px] w-5 rounded-full bg-current transition-all duration-300 ${
-                  menuOpen ? 'scale-x-0 opacity-0' : 'scale-x-100 opacity-100'
-                }`}
-              />
-              <span
-                className={`absolute h-[2px] w-5 rounded-full bg-current transition-all duration-300 ${
-                  menuOpen ? '-rotate-45' : 'translate-y-[6px]'
-                }`}
-              />
+              <span className={`absolute h-[2px] w-5 rounded-full bg-current transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${menuOpen ? 'rotate-45' : '-translate-y-[6px]'}`} />
+              <span className={`absolute h-[2px] w-5 rounded-full bg-current transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${menuOpen ? 'scale-x-0 opacity-0' : 'scale-x-100 opacity-100'}`} />
+              <span className={`absolute h-[2px] w-5 rounded-full bg-current transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${menuOpen ? '-rotate-45' : 'translate-y-[6px]'}`} />
             </button>
           </div>
         </div>
-        {/* mobile menu panel */}
+        {/* Mobile menu: full-height blurred panel with staggered links. */}
         <div
-          className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out sm:hidden ${
-            menuOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
+          id="mobile-menu"
+          aria-hidden={!menuOpen}
+          className={`fixed inset-0 z-40 bg-cream/95 backdrop-blur-2xl transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:hidden ${
+            menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
           }`}
         >
-          <nav className="border-t border-line/70 px-5 py-1.5">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="block border-b border-line/50 py-3.5 text-base font-medium text-ink last:border-b-0"
-              >
-                {link.label}
-              </a>
-            ))}
+          <nav aria-label="Mobile" className="flex h-full flex-col justify-center px-6 pb-16 pt-24">
+            {NAV_LINKS.map((link, i) => {
+              const active = activeSection === link.href.slice(1);
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  tabIndex={menuOpen ? 0 : -1}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={`heading-4 flex min-h-16 items-center gap-3 border-b border-line/70 tracking-tight transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-2 hover:text-ink ${
+                    menuOpen ? 'menu-link-in' : ''
+                  } ${active ? 'text-ink' : 'text-muted'}`}
+                  style={{ animationDelay: `${Math.min(i * 60, 400)}ms` }}
+                >
+                  <span className={`h-2 w-2 rounded-full ${active ? 'bg-ink' : 'bg-line'}`} aria-hidden="true" />
+                  {link.label}
+                </a>
+              );
+            })}
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noreferrer"
+              tabIndex={menuOpen ? 0 : -1}
+              className={`button-sm mt-8 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-ink px-3 py-2 text-white transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-black ${menuOpen ? 'menu-link-in' : ''}`}
+              style={{ animationDelay: '240ms' }}
+            >
+              <Github className="h-[18px] w-[18px]" /> GitHub
+            </a>
           </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1120px] px-5 sm:px-8">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1120px] px-4 outline-none sm:px-8">
         {/* ------------------------------- hero ------------------------------ */}
-        <section className="grid items-center gap-10 pb-14 pt-12 sm:pt-16 lg:grid-cols-[1fr_300px] lg:gap-14">
+        <section data-nav-section="home" aria-label="Introduction" className="grid items-center gap-10 pb-12 pt-12 sm:pt-16 lg:grid-cols-[1fr_300px] lg:gap-12">
           <div>
-            <h1 className="hero-in text-[40px] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-[54px]">
+            <h1 className="hero-heading hero-in heading-3 sm-heading-2 max-w-[680px] tracking-tight">
               Hey, I&rsquo;m Roni.
               <br />
-              I build reliable software.
+              I build reliable
+              <br />
+              software.
             </h1>
             <p
-              className="hero-in mt-5 max-w-[540px] text-[15px] leading-relaxed text-muted sm:text-base"
+              className="hero-in body-6 sm-body-3 mt-6 max-w-[680px] text-muted"
               style={{ animationDelay: '120ms' }}
             >
               {personalInfo.title}. Detail-oriented professional with hands-on experience in software
               systems, database management, and server administration.
             </p>
-            <div className="hero-in mt-7 flex flex-wrap gap-3" style={{ animationDelay: '240ms' }}>
+            <div className="hero-in mt-8 flex flex-wrap gap-3" style={{ animationDelay: '240ms' }}>
               <a
                 href="#projects"
-                className="inline-flex min-h-11 items-center rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-black"
+                className="button-sm inline-flex min-h-11 items-center rounded-lg bg-ink px-3 py-2 text-white transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-black hover:shadow-[0_16px_32px_-20px_rgba(22,22,19,0.55)]"
               >
                 View Projects
               </a>
               <a
                 href="#contact"
-                className="inline-flex min-h-11 items-center rounded-lg border border-line bg-paper px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40"
+                className="button-sm inline-flex min-h-11 items-center rounded-lg border border-line bg-paper px-3 py-2 text-ink transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-ink/40 hover:bg-chip"
               >
                 Get in Touch
               </a>
@@ -1027,13 +1208,17 @@ export default function App() {
             <Tilt maxDeg={10}>
               <div className="floaty">
                 <img
-                  src="/profile.jpg"
+                  src="/profile.webp"
                   alt={personalInfo.name}
+                  width={480}
+                  height={480}
+                  fetchPriority="high"
+                  decoding="async"
                   className="h-48 w-48 rounded-full border border-line object-cover object-top shadow-[0_24px_50px_-20px_rgba(22,22,19,0.45)] sm:h-56 sm:w-56"
                 />
               </div>
             </Tilt>
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-[13px] font-medium text-muted">
+            <span className="caption-4 inline-flex items-center gap-2 rounded-full border border-line bg-paper px-4 py-2 text-muted">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
@@ -1044,17 +1229,17 @@ export default function App() {
         </section>
 
         {/* ----------------------------- tech stack ----------------------------- */}
-        <section className="pb-14">
+        <section aria-label="Tech stack" className="pb-4">
           <Reveal>
             <SectionHeading>Tech stack</SectionHeading>
-            <div className="mt-4 flex flex-wrap gap-2.5">
+            <div className="mt-4 flex flex-wrap gap-2">
               {TECH_STACK.map((tech) => (
                 <span
                   key={tech.name}
-                  className="inline-flex items-center gap-2 rounded-lg border border-line bg-paper px-3 py-2 text-sm font-medium text-ink transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgba(22,22,19,0.35)]"
+                  className="title-4 inline-flex items-center gap-2 rounded-lg border border-line bg-paper px-3 py-2 text-ink transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgba(22,22,19,0.35)]"
                 >
                   <span
-                    className="inline-flex h-5 min-w-5 items-center justify-center rounded px-0.5 text-[10px] font-extrabold"
+                    className="caption-3 inline-flex h-6 min-w-6 items-center justify-center rounded-none px-1"
                     style={{ backgroundColor: tech.bg, color: tech.fg }}
                     aria-hidden="true"
                   >
@@ -1067,8 +1252,10 @@ export default function App() {
           </Reveal>
         </section>
 
+        <TaglineReveal />
+
         {/* ------------------------------ projects ----------------------------- */}
-        <section className="pb-16">
+        <section data-nav-section="projects" aria-label="Featured projects" className="scroll-mt-24 pb-16">
           <Reveal>
             <ProjectsCarousel />
           </Reveal>
@@ -1082,18 +1269,18 @@ export default function App() {
           <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {skillCategories.map((category, i) => (
               <Reveal key={category.title} delay={i * 90}>
-                <h3 className="text-sm font-bold uppercase tracking-wide text-ink">{category.title}</h3>
-                <ul className="mt-3.5 space-y-3.5">
+                <h3 className="body-4 uppercase tracking-wide text-ink">{category.title}</h3>
+                <ul className="mt-3 space-y-3">
                   {category.skills.map((skill) => (
                     <li key={skill.name}>
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-sm font-medium text-ink">{skill.name}</span>
-                        <span className="shrink-0 text-xs text-faint">
+                        <span className="body-5 text-ink">{skill.name}</span>
+                        <span className="shrink-0 caption-5 text-faint">
                           {skill.tag} · {skill.experience}
                         </span>
                       </div>
                       <div
-                        className="mt-1.5 h-1 overflow-hidden rounded-full bg-chip"
+                        className="mt-1 h-1 overflow-hidden rounded-full bg-chip"
                         role="img"
                         aria-label={`${skill.name} proficiency ${skill.level} percent`}
                       >
@@ -1107,16 +1294,16 @@ export default function App() {
           </div>
 
           <Reveal>
-            <h3 className="mt-12 text-sm font-bold uppercase tracking-wide text-ink">
+            <h3 className="mt-12 body-4 uppercase tracking-wide text-ink">
               Computer operations &amp; systems
             </h3>
           </Reveal>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {coreComputerSkills.map((skill, i) => (
               <Reveal key={skill.category} delay={(i % 4) * 80} className="h-full">
-                <div className="h-full rounded-2xl border border-line bg-paper p-4 transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_-18px_rgba(22,22,19,0.35)]">
-                  <h4 className="text-sm font-semibold text-ink">{skill.category}</h4>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{skill.description}</p>
+                <div className="h-full rounded-2xl border border-line bg-paper p-4 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_16px_32px_-18px_rgba(22,22,19,0.35)]">
+                  <h4 className="button-sm text-ink">{skill.category}</h4>
+                  <p className="mt-1 caption-5 text-muted">{skill.description}</p>
                 </div>
               </Reveal>
             ))}
@@ -1130,18 +1317,18 @@ export default function App() {
           </Reveal>
           <div className="mt-6 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
             <Reveal>
-              <h3 className="text-sm font-bold uppercase tracking-wide text-ink">Education</h3>
+              <h3 className="body-4 uppercase tracking-wide text-ink">Education</h3>
               <ul className="mt-4 space-y-6">
                 {educationList.map((edu) => (
                   <li key={edu.id}>
-                    <p className="text-[15px] font-semibold text-ink">{edu.program}</p>
-                    <p className="mt-0.5 text-sm text-muted">{edu.institute}</p>
-                    <p className="mt-1 text-[13px] text-faint">
+                    <p className="title-4 font-semibold text-ink">{edu.program}</p>
+                    <p className="mt-0.5 body-6 text-muted">{edu.institute}</p>
+                    <p className="mt-1 caption-5 text-faint">
                       {edu.major} · {edu.result} · {edu.year}
                       {edu.location ? ` · ${edu.location}` : ''}
                     </p>
                     {edu.highlights && (
-                      <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-[13px] leading-relaxed text-muted">
+                      <ul className="mt-1 list-disc space-y-0.5 pl-4 caption-5 text-muted">
                         {edu.highlights.map((h) => (
                           <li key={h}>{h}</li>
                         ))}
@@ -1153,15 +1340,15 @@ export default function App() {
             </Reveal>
 
             <Reveal delay={100}>
-              <h3 className="text-sm font-bold uppercase tracking-wide text-ink">Certifications</h3>
-              <ul className="mt-4 space-y-5">
+              <h3 className="body-4 uppercase tracking-wide text-ink">Certifications</h3>
+              <ul className="mt-4 space-y-4">
                 {certificationsAndAchievements.map((cert) => (
                   <li key={cert.id}>
-                    <p className="text-[15px] font-semibold text-ink">{cert.title}</p>
-                    <p className="mt-0.5 text-sm text-muted">
+                    <p className="title-4 font-semibold text-ink">{cert.title}</p>
+                    <p className="mt-0.5 body-6 text-muted">
                       {cert.issuer} · {cert.date}
                     </p>
-                    <p className="mt-1 text-[13px] leading-relaxed text-muted">{cert.details}</p>
+                    <p className="mt-1 caption-5 text-muted">{cert.details}</p>
                   </li>
                 ))}
               </ul>
@@ -1169,27 +1356,27 @@ export default function App() {
 
             <Reveal delay={200} className="space-y-10">
               <div>
-                <h3 className="text-sm font-bold uppercase tracking-wide text-ink">Languages</h3>
+                <h3 className="body-4 uppercase tracking-wide text-ink">Languages</h3>
                 <ul className="mt-4 space-y-4">
                   {languages.map((lang) => (
                     <li key={lang.name}>
-                      <p className="text-[15px] font-semibold text-ink">{lang.name}</p>
-                      <p className="mt-0.5 text-sm text-muted">{lang.level}</p>
-                      {lang.detail && <p className="text-[13px] text-faint">{lang.detail}</p>}
+                      <p className="title-4 font-semibold text-ink">{lang.name}</p>
+                      <p className="mt-0.5 body-6 text-muted">{lang.level}</p>
+                      {lang.detail && <p className="caption-5 text-faint">{lang.detail}</p>}
                     </li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h3 className="text-sm font-bold uppercase tracking-wide text-ink">Reference</h3>
-                <p className="mt-4 text-[15px] font-semibold text-ink">{referenceInfo.name}</p>
-                <p className="mt-0.5 text-sm text-muted">
+                <h3 className="body-4 uppercase tracking-wide text-ink">Reference</h3>
+                <p className="mt-4 title-4 font-semibold text-ink">{referenceInfo.name}</p>
+                <p className="mt-0.5 body-6 text-muted">
                   {referenceInfo.designation}
                   {referenceInfo.company ? `, ${referenceInfo.company}` : ''}
                 </p>
                 <a
                   href={`mailto:${referenceInfo.email}`}
-                  className="mt-1 inline-flex min-h-10 items-center text-sm font-medium text-ink hover:underline"
+                  className="mt-1 inline-flex min-h-10 items-center body-5 text-ink hover:underline"
                 >
                   {referenceInfo.email}
                 </a>
@@ -1200,21 +1387,25 @@ export default function App() {
 
         {/* --------------------- about / experience / contact ------------------- */}
         <section className="grid gap-12 border-t border-line pb-16 pt-12 md:grid-cols-2 lg:grid-cols-[1fr_1.2fr_1fr]">
-          <Reveal id="about" className="scroll-mt-28">
+          <Reveal id="about" dataNavSection="about" className="scroll-mt-32">
             <SectionHeading>About</SectionHeading>
             <div className="mt-4 flex items-start gap-4">
               <img
-                src="/profile.jpg"
+                src="/profile.webp"
                 alt={personalInfo.name}
+                width={480}
+                height={480}
+                loading="lazy"
+                decoding="async"
                 className="h-16 w-16 shrink-0 rounded-full border border-line object-cover object-top"
               />
               <div>
-                <p className="text-[15px] font-semibold text-ink">{personalInfo.name}</p>
-                <p className="text-sm text-muted">{personalInfo.title}</p>
+                <p className="title-4 font-semibold text-ink">{personalInfo.name}</p>
+                <p className="body-6 text-muted">{personalInfo.title}</p>
               </div>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-muted">{personalInfo.careerObjective}</p>
-            <div className="mt-4 flex flex-wrap gap-1.5">
+            <p className="mt-4 body-6 text-muted">{personalInfo.careerObjective}</p>
+            <div className="mt-4 flex flex-wrap gap-1">
               {personalInfo.subTitles.map((role) => (
                 <TagPill key={role}>{role}</TagPill>
               ))}
@@ -1223,27 +1414,27 @@ export default function App() {
 
           <Reveal delay={100}>
             <SectionHeading>Experience</SectionHeading>
-            <ol className="relative ml-1.5 mt-5 space-y-8 border-l border-line pl-6">
+            <ol className="relative ml-1 mt-4 space-y-8 border-l border-line pl-6">
               {experiences.map((exp) => (
                 <li key={exp.id} className="relative">
-                  <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-cream bg-ink" />
-                  <p className="text-[15px] font-semibold text-ink">{exp.role}</p>
-                  <p className="mt-0.5 text-sm text-muted">
+                  <span className="absolute -left-[29px] top-1 h-2.5 w-2.5 rounded-full border-2 border-cream bg-ink" />
+                  <p className="title-4 font-semibold text-ink">{exp.role}</p>
+                  <p className="mt-0.5 body-6 text-muted">
                     {exp.company} · {exp.type}
                   </p>
-                  <p className="text-[13px] text-faint">
+                  <p className="caption-5 text-faint">
                     {exp.period}
                     {exp.location ? ` · ${exp.location}` : ''}
                   </p>
                   {exp.points.length > 0 && (
-                    <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] leading-relaxed text-muted">
+                    <ul className="mt-2 list-disc space-y-1 pl-4 caption-5 text-muted">
                       {exp.points.map((point) => (
                         <li key={point}>{point}</li>
                       ))}
                     </ul>
                   )}
                   {exp.techStack.length > 0 && (
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    <div className="mt-2 flex flex-wrap gap-1">
                       {exp.techStack.map((tech) => (
                         <TagPill key={tech}>{tech}</TagPill>
                       ))}
@@ -1254,37 +1445,37 @@ export default function App() {
             </ol>
           </Reveal>
 
-          <Reveal id="contact" delay={200} className="scroll-mt-28">
+          <Reveal id="contact" dataNavSection="contact" delay={200} className="scroll-mt-24">
             <SectionHeading>Contact</SectionHeading>
-            <p className="mt-4 text-2xl font-extrabold leading-snug tracking-tight text-ink">
+            <p className="mt-4 heading-5 tracking-tight text-ink">
               Let&rsquo;s build
               <br />
               something useful.
             </p>
             <a
               href={`mailto:${personalInfo.email}`}
-              className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-black sm:w-auto sm:min-w-[220px]"
+              className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 py-3 button-sm text-white transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-black sm:w-auto sm:min-w-[220px]"
             >
               <Mail className="h-4 w-4" /> Contact
             </a>
-            <ul className="mt-6 space-y-1 text-sm">
+            <ul className="mt-6 space-y-1 body-6">
               <li>
-                <a href={personalInfo.github} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2.5 font-medium text-ink hover:underline">
+                <a href={personalInfo.github} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 font-medium text-ink hover:underline">
                   <Github className="h-[18px] w-[18px]" /> github.com/2210alphAroni
                 </a>
               </li>
               <li>
-                <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2.5 font-medium text-ink hover:underline">
+                <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 font-medium text-ink hover:underline">
                   <Linkedin className="h-[18px] w-[18px]" /> LinkedIn
                 </a>
               </li>
               <li>
-                <a href={personalInfo.whatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2.5 font-medium text-ink hover:underline">
+                <a href={personalInfo.whatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 font-medium text-ink hover:underline">
                   <WhatsAppIcon className="h-[18px] w-[18px]" /> WhatsApp
                 </a>
               </li>
             </ul>
-            <div className="mt-4 space-y-1.5 text-sm text-muted">
+            <div className="mt-4 space-y-1 body-6 text-muted">
               <p>
                 <a href={`mailto:${personalInfo.email}`} className="hover:text-ink hover:underline">
                   {personalInfo.email}
@@ -1301,7 +1492,7 @@ export default function App() {
                   {personalInfo.portfolio.replace('https://', '')}
                 </a>
               </p>
-              <p className="pt-1 text-[13px] text-faint">{personalInfo.availability}</p>
+              <p className="pt-1 caption-5 text-faint">{personalInfo.availability}</p>
             </div>
           </Reveal>
         </section>

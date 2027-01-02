@@ -1,30 +1,31 @@
 /* Portfolio service worker — full offline.
    After one online visit the whole site (shell, JS/CSS, font, profile photo,
    all project covers, icons) is cached and opens identically offline. */
-const CACHE_NAME = 'nabinur-roni-portfolio-v5';
+const CACHE_NAME = 'nabinur-roni-portfolio-v6';
 
 const FIXED_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/profile.jpg',
+  '/profile.webp',
   '/pwa-192.png',
   '/pwa-512.png',
   '/pwa-512-maskable.png',
   '/apple-touch-icon.png',
-  '/fonts/inter-var.woff2',
-  '/projects/resume-cv-maker.jpg',
-  '/projects/wifi-scanner.jpg',
-  '/projects/ai-hisab-nikash.jpg',
-  '/projects/nns.jpg',
-  '/projects/barati-cable-network.jpg',
-  '/projects/supporting-manager.jpg',
-  '/projects/fruits-shop.jpg',
-  '/projects/movbd.jpg',
-  '/projects/photography-booking.jpg',
-  '/projects/device-zone.jpg',
-  '/projects/ramadan-tracker.jpg',
-  '/projects/ticketkati.jpg',
+  '/fonts/manrope-var.woff2',
+  '/projects/agamistack.webp',
+  '/projects/resume-cv-maker.webp',
+  '/projects/wifi-scanner.webp',
+  '/projects/ai-hisab-nikash.webp',
+  '/projects/nns.webp',
+  '/projects/barati-cable-network.webp',
+  '/projects/supporting-manager.webp',
+  '/projects/fruits-shop.webp',
+  '/projects/movbd.webp',
+  '/projects/photography-booking.webp',
+  '/projects/device-zone.webp',
+  '/projects/ramadan-tracker.webp',
+  '/projects/ticketkati.webp',
 ];
 
 self.addEventListener('install', (event) => {

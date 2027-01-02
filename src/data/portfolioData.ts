@@ -189,6 +189,27 @@ export const educationList: Education[] = [
 
 export const projectsData: Project[] = [
   {
+    id: "agamistack",
+    title: "AgamiStack",
+    tagline: "Software Agency Website",
+    description: "Company website for AgamiStack, Roni's software agency, presenting sector-wise services, portfolio, team, vision, mission, FAQ and direct WhatsApp or email contact.",
+    fullDescription: "AgamiStack is the live company website for Roni's software agency, where he is Lead Developer and CEO. Built with Next.js, TypeScript and Tailwind CSS as a responsive PWA, it presents eight sector-wise services covering web development, mobile apps, business software, AI and automation, software engineering, server and VPS deployment, installation and training, and maintenance and support, alongside portfolio, team, vision, mission and FAQ sections.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "PWA"],
+    category: "Full-Stack",
+    status: "Live",
+    liveUrl: "https://agamistack.vercel.app",
+    codeUrl: "https://github.com/2210alphAroni/AgamiStack-Software-Solutions",
+    featured: true,
+    imageBg: "from-teal-500 via-cyan-700 to-slate-900",
+    imageUrl: "/projects/agamistack.webp",
+    keyFeatures: [
+      "Eight sector-wise services from web and mobile apps to AI, deployment and support",
+      "Portfolio, team, vision, mission and FAQ sections",
+      "Responsive PWA built with Next.js, TypeScript and Tailwind CSS",
+      "Direct contact through WhatsApp and email"
+    ]
+  },
+  {
     id: "resume-cv-maker",
     title: "Resume CV Maker",
     tagline: "Free CV & Resume Builder for Students & Freshers",
@@ -200,7 +221,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://resume-cv-maker-bd.web.app",
     featured: true,
     imageBg: "from-emerald-600 via-green-700 to-teal-900",
-    imageUrl: "/projects/resume-cv-maker.jpg",
+    imageUrl: "/projects/resume-cv-maker.webp",
     keyFeatures: [
       "20 unique CV and resume templates",
       "Step-by-step builder with one-click PDF download",
@@ -220,7 +241,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://apkpure.com/p/com.maisha.wifiscanner.app",
     featured: true,
     imageBg: "from-sky-600 via-blue-700 to-indigo-800",
-    imageUrl: "/projects/wifi-scanner.jpg",
+    imageUrl: "/projects/wifi-scanner.webp",
     keyFeatures: [
       "Live signal meter and best-channel advice",
       "Speed test and signal map",
@@ -240,7 +261,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://hishab-nikash-production.up.railway.app",
     featured: true,
     imageBg: "from-amber-600 via-yellow-600 to-emerald-800",
-    imageUrl: "/projects/ai-hisab-nikash.jpg",
+    imageUrl: "/projects/ai-hisab-nikash.webp",
     keyFeatures: [
       "AI quick entry in Bangla/English, by typing or voice",
       "55 income-expense categories with month summary",
@@ -260,7 +281,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://nns-namaz-bd.web.app",
     featured: true,
     imageBg: "from-teal-600 via-emerald-700 to-slate-900",
-    imageUrl: "/projects/nns.jpg",
+    imageUrl: "/projects/nns.webp",
     keyFeatures: [
       "Village-mosque calculation: Islamic Foundation Bangladesh, Karachi method, Hanafi Asr",
       "Hourly reminders, then every 10 minutes in the final hour",
@@ -280,7 +301,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://bcn-barati-cable-network.web.app",
     featured: true,
     imageBg: "from-blue-600 via-indigo-700 to-purple-800",
-    imageUrl: "/projects/barati-cable-network.jpg",
+    imageUrl: "/projects/barati-cable-network.webp",
     keyFeatures: [
       "Digital 12-month customer cards replacing the manual khata",
       "Around 350 WiFi customers",
@@ -300,7 +321,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://supporting-manager.vercel.app/",
     featured: true,
     imageBg: "from-cyan-600 via-blue-700 to-slate-900",
-    imageUrl: "/projects/supporting-manager.jpg",
+    imageUrl: "/projects/supporting-manager.webp",
     keyFeatures: [
       "Support task and workflow focused dashboard experience",
       "Responsive frontend interface optimized for everyday use",
@@ -320,7 +341,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://fruits-shop-iota.vercel.app/",
     featured: true,
     imageBg: "from-lime-600 via-emerald-700 to-teal-900",
-    imageUrl: "/projects/fruits-shop.jpg",
+    imageUrl: "/projects/fruits-shop.webp",
     keyFeatures: [
       "Product-focused storefront layout for fruit items",
       "Responsive shopping UI for mobile and desktop screens",
@@ -377,7 +398,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://movbd.vercel.app",
     featured: true,
     imageBg: "from-red-600 via-rose-700 to-amber-800",
-    imageUrl: "/projects/movbd.jpg",
+    imageUrl: "/projects/movbd.webp",
     keyFeatures: [
       "Real-time movie search & genre filtration engine",
       "Embedded YouTube trailer modal player",
@@ -397,7 +418,7 @@ export const projectsData: Project[] = [
     codeUrl: "https://github.com/2210alphAroni/PSBSProject",
     featured: false,
     imageBg: "from-cyan-600 via-teal-700 to-emerald-800",
-    imageUrl: "/projects/photography-booking.jpg",
+    imageUrl: "/projects/photography-booking.webp",
     keyFeatures: [
       "Lightweight Dapper ORM queries for high-speed SQL Server interaction",
       "ASP.NET Core Web API backend with structured endpoint controllers",
@@ -417,7 +438,7 @@ export const projectsData: Project[] = [
     codeUrl: "https://github.com/2210alphAroni/Device-Zone-E-Commerce-Website",
     featured: false,
     imageBg: "from-emerald-600 via-green-700 to-teal-900",
-    imageUrl: "/projects/device-zone.jpg",
+    imageUrl: "/projects/device-zone.webp",
     keyFeatures: [
       "Django ORM relational schema for categories, products, and cart items",
       "Session cart management & instant item counter",
@@ -438,7 +459,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://ramadantracker-wcn0.onrender.com/",
     featured: true,
     imageBg: "from-amber-600 via-yellow-600 to-emerald-800",
-    imageUrl: "/projects/ramadan-tracker.jpg",
+    imageUrl: "/projects/ramadan-tracker.webp",
     keyFeatures: [
       "Live countdown timer to Sehri and Iftar for major Bangladesh districts",
       "Daily fasting completion status logger with localStorage persistence",
@@ -459,7 +480,7 @@ export const projectsData: Project[] = [
     liveUrl: "https://ticketkati.vercel.app/",
     featured: true,
     imageBg: "from-sky-600 via-blue-700 to-indigo-800",
-    imageUrl: "/projects/ticketkati.jpg",
+    imageUrl: "/projects/ticketkati.webp",
     keyFeatures: [
       "Interactive 2x2 and 2x1 bus seat layout picker",
       "Dynamic route calculation, pricing, and departure timetables",

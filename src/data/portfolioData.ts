@@ -1,4 +1,4 @@
-import { Project, SkillCategory, Experience, Education, Certification, Reference, ComputerOperationSkill } from '../types';
+import { Project, SkillCategory, Experience, Education, Certification, ComputerOperationSkill } from '../types';
 
 export const personalInfo = {
   name: "MD. Nabinur Islam Roni",
@@ -539,13 +539,6 @@ export const certificationsAndAchievements: Certification[] = [
     badgeType: "Gold"
   }
 ];
-
-export const referenceInfo: Reference = {
-  name: "Mohammad Ashraful Islam",
-  designation: "Sr. Software Engineer",
-  company: "BKash LTD",
-  email: "ashraful.py@gmail.com"
-};
 
 export const languages = [
   { name: "Bangla", level: "Native", detail: "Fluent in Reading, Writing, and Speaking" },

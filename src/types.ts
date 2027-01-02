@@ -61,14 +61,6 @@ export interface Certification {
   badgeType: 'Gold' | 'Cyan' | 'Purple' | 'Green';
 }
 
-export interface Reference {
-  name: string;
-  designation: string;
-  company?: string;
-  email: string;
-  phone?: string;
-}
-
 export interface ComputerOperationSkill {
   category: string;
   description: string;

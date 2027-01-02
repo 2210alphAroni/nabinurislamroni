@@ -19,7 +19,6 @@ import {
   educationList,
   projectsData,
   certificationsAndAchievements,
-  referenceInfo,
   languages,
 } from './data/portfolioData';
 import type { Project } from './types';
@@ -1366,20 +1365,6 @@ export default function App() {
                     </li>
                   ))}
                 </ul>
-              </div>
-              <div>
-                <h3 className="body-4 uppercase tracking-wide text-ink">Reference</h3>
-                <p className="mt-4 title-4 font-semibold text-ink">{referenceInfo.name}</p>
-                <p className="mt-0.5 body-6 text-muted">
-                  {referenceInfo.designation}
-                  {referenceInfo.company ? `, ${referenceInfo.company}` : ''}
-                </p>
-                <a
-                  href={`mailto:${referenceInfo.email}`}
-                  className="mt-1 inline-flex min-h-10 items-center body-5 text-ink hover:underline"
-                >
-                  {referenceInfo.email}
-                </a>
               </div>
             </Reveal>
           </div>

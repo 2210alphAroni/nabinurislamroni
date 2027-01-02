@@ -1,7 +1,7 @@
 /* Portfolio service worker — full offline.
    After one online visit the whole site (shell, JS/CSS, font, profile photo,
    all project covers, icons) is cached and opens identically offline. */
-const CACHE_NAME = 'nabinur-roni-portfolio-v6';
+const CACHE_NAME = 'nabinur-roni-portfolio-v7';
 
 const FIXED_ASSETS = [
   '/',
